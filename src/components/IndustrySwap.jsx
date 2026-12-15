@@ -24,7 +24,7 @@ function IndustryDetails({ industry }) {
       </div>
       <div className="cp-btn-row" style={{ paddingTop: 6 }}>
         <Link className="cp-btn cp-btn--light" to={`/industries/${industry.slug}/`}>
-          Learn more
+          Explore {industry.name}
         </Link>
         <Link className="cp-btn cp-btn--ghost" to={`/request-a-quote/?industry=${industry.slug}&source_page=home`}>
           Request a quote

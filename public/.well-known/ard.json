@@ -1,0 +1,12 @@
+﻿{
+  "version": "1.0",
+  "name": "Concept Packaging International Pvt. Ltd.",
+  "description": "Packaging machines and complete end-of-line packaging lines, engineered and serviced from Sion, Mumbai, India.",
+  "url": "https://conceptpackagingindia.com/",
+  "resources": [
+    { "type": "documentation", "title": "LLM-readable site summary", "url": "https://conceptpackagingindia.com/llms.txt", "mediaType": "text/plain" },
+    { "type": "sitemap", "title": "Sitemap", "url": "https://conceptpackagingindia.com/sitemap.xml", "mediaType": "application/xml" },
+    { "type": "catalog", "title": "Product catalogue", "url": "https://conceptpackagingindia.com/products/", "mediaType": "text/html" }
+  ],
+  "contact": { "email": "shriram@conceptpackagingindia.com" }
+}

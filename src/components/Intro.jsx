@@ -78,7 +78,7 @@ export default function Intro() {
             <motion.img
               className="cp-intro__logo"
               src="/assets/brand/cp-logo-light.png"
-              alt=""
+              alt="" width="364" height="66"
               initial={{ clipPath: 'inset(0 100% 0 0)', opacity: 0 }}
               animate={{ clipPath: 'inset(0 0% 0 0)', opacity: 1 }}
               transition={{ duration: 1, delay: 0.15, ease: EASE }}
