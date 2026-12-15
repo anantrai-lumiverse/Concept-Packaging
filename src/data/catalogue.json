@@ -1,0 +1,439 @@
+{
+  "categories": [
+    {
+      "id": "pack",
+      "name": "Pack",
+      "heading": "Erect, pack and seal",
+      "summary": "Form the case, fill it and close it.",
+      "station": "01–03",
+      "stationLabel": "Erect, Pack & Seal"
+    },
+    {
+      "id": "wrap",
+      "name": "Wrap",
+      "heading": "Wrap and protect",
+      "summary": "Bundle, sleeve and stretch-wrap products and pallets.",
+      "station": "04",
+      "stationLabel": "Wrap"
+    },
+    {
+      "id": "palletize",
+      "name": "Palletize",
+      "heading": "Palletize",
+      "summary": "Stack cases, trays and crates into square, stable pallets.",
+      "station": "06",
+      "stationLabel": "Palletize"
+    },
+    {
+      "id": "convey",
+      "name": "Convey",
+      "heading": "Convey and load",
+      "summary": "Move product between stations and onto the truck.",
+      "station": "07",
+      "stationLabel": "Convey & Load"
+    },
+    {
+      "id": "code",
+      "name": "Check & Code",
+      "heading": "Check, code and identify",
+      "summary": "Weigh every pack and mark it for traceability.",
+      "station": "05",
+      "stationLabel": "Check & Code"
+    },
+    {
+      "id": "liquid",
+      "name": "Liquid",
+      "heading": "Liquid filling",
+      "summary": "Bottle handling and filling for oils and liquids.",
+      "station": "Upstream",
+      "stationLabel": "Liquid Filling"
+    },
+    {
+      "id": "pharma",
+      "name": "Pharma",
+      "heading": "Pharmaceutical machines",
+      "summary": "Packaging and handling for pharmaceutical products.",
+      "station": "Upstream",
+      "stationLabel": "Pharma Systems"
+    }
+  ],
+  "products": [
+    {
+      "slug": "carton-erectors",
+      "name": "Carton erectors",
+      "category": "pack",
+      "anchor": "CP_PRODUCT_CARTON_ERECTOR_01",
+      "summary": "Form flat carton blanks into square cases, ready for filling, with bottom sealing.",
+      "models": ["Automatic carton erector"],
+      "enters": "Flat knocked-down corrugated carton blanks loaded into the magazine.",
+      "process": "Blanks are picked, squared into open cases, and bottom flaps are folded and sealed.",
+      "exits": "Erected, bottom-sealed cases conveyed to the packing station.",
+      "industries": ["fmcg-consumer-goods", "food-beverage"],
+      "related": ["case-packers", "carton-sealers", "conveyor-systems"]
+    },
+    {
+      "slug": "case-packers",
+      "name": "Case packers",
+      "category": "pack",
+      "anchor": "CP_PRODUCT_CASE_PACKER_01",
+      "summary": "Pack bottles, pouches and cartons into cases across wrap-around, drop-type and pick-and-place configurations.",
+      "models": ["Wrap-around", "Drop type", "Pick & place"],
+      "enters": "Collation of primary packs (bottles, pouches, or cartons) and open cases or blanks.",
+      "process": "Products are grouped to pattern and placed or wrapped into cases according to configuration.",
+      "exits": "Filled cases ready for sealing, checking, coding, and palletizing.",
+      "industries": ["fmcg-consumer-goods", "food-beverage", "edible-oil-liquids"],
+      "related": ["carton-erectors", "carton-sealers", "palletizers"]
+    },
+    {
+      "slug": "carton-sealers",
+      "name": "Carton sealers",
+      "category": "pack",
+      "anchor": "CP_PRODUCT_CARTON_SEALER_01",
+      "summary": "Tape-seal cases at line speed, for uniform or mixed carton sizes.",
+      "models": ["Uniform carton sealer", "Random carton sealer"],
+      "enters": "Filled corrugated cases with open top flaps.",
+      "process": "Flaps are closed and adhesive tape is applied cleanly across top and bottom seams.",
+      "exits": "Sealed cases ready for coding, strapping, or palletizing.",
+      "industries": ["fmcg-consumer-goods", "food-beverage", "edible-oil-liquids"],
+      "related": ["carton-erectors", "case-packers", "strapping-machines"]
+    },
+    {
+      "slug": "strapping-machines",
+      "name": "Strapping machines",
+      "category": "pack",
+      "anchor": "CP_PRODUCT_STRAPPING_01",
+      "summary": "Secure cartons and finished loads for handling, storage and dispatch.",
+      "models": ["Semi-automatic", "Fully automatic"],
+      "enters": "Closed cartons, bundles, pails, or dispatch packs.",
+      "process": "Strapping band is tensioned around the load, sealed, and cut cleanly.",
+      "exits": "Reinforced loads prepared for palletizing or transit.",
+      "industries": ["paints-chemicals", "engineering-automotive", "fmcg-consumer-goods"],
+      "related": ["carton-sealers", "stretch-wrappers", "conveyor-systems"]
+    },
+    {
+      "slug": "shrink-wrapping",
+      "name": "Shrink wrapping",
+      "category": "wrap",
+      "anchor": "CP_PRODUCT_SHRINK_WRAP_01",
+      "summary": "Online shrink systems for cartons, trays and multipacks.",
+      "models": ["Carton shrink", "High-speed shrink", "L-sealers"],
+      "enters": "Single packs, collated multipacks, or trays.",
+      "process": "Film wraps the product group and passes through a controlled heat shrink tunnel.",
+      "exits": "Tightly bundled packs protected against dust and handling.",
+      "industries": ["fmcg-consumer-goods", "food-beverage"],
+      "related": ["flow-wrappers", "shrink-sleeve-applicators", "conveyor-systems"]
+    },
+    {
+      "slug": "shrink-sleeve-applicators",
+      "name": "Shrink sleeve applicators",
+      "category": "wrap",
+      "anchor": "CP_PRODUCT_SLEEVE_APPLICATOR_01",
+      "summary": "Apply printed shrink sleeves to bottles and containers.",
+      "models": ["Sleeve applicator"],
+      "enters": "Empty or filled bottles and rigid containers.",
+      "process": "Cut shrink sleeve labels are positioned over the container and shrunk to contour.",
+      "exits": "Sleeved containers ready for downstream case packing.",
+      "industries": ["food-beverage", "edible-oil-liquids", "fmcg-consumer-goods"],
+      "related": ["shrink-wrapping", "liquid-filling-systems", "case-packers"]
+    },
+    {
+      "slug": "flow-wrappers",
+      "name": "Flow wrappers",
+      "category": "wrap",
+      "anchor": "CP_PRODUCT_FLOW_WRAPPER_01",
+      "summary": "Horizontal flow-wrap for single products and packs.",
+      "models": ["Flow wrap"],
+      "enters": "Individual solid products or trayed items fed on an infeed conveyor.",
+      "process": "Continuous flexible film forms a pillow pack with longitudinal and end seals.",
+      "exits": "Individually flow-wrapped units ready for secondary packing.",
+      "industries": ["food-beverage", "fmcg-consumer-goods"],
+      "related": ["shrink-wrapping", "checkweighers", "case-packers"]
+    },
+    {
+      "slug": "stretch-wrappers",
+      "name": "Stretch wrappers",
+      "category": "wrap",
+      "anchor": "CP_PRODUCT_STRETCH_WRAPPER_01",
+      "summary": "Stretch-wrap pallets for stable loads in transit.",
+      "models": ["Pallet stretch wrap"],
+      "enters": "Palletized cases, pails, drums, or engineering goods.",
+      "process": "Stretch film wraps the pallet load under controlled tension to unitise the stack.",
+      "exits": "Stabilised pallets ready for warehousing or truck loading.",
+      "industries": ["paints-chemicals", "engineering-automotive", "fmcg-consumer-goods"],
+      "related": ["palletizers", "strapping-machines", "truck-loading"]
+    },
+    {
+      "slug": "palletizers",
+      "name": "Palletizers",
+      "category": "palletize",
+      "anchor": "CP_PRODUCT_PALLETIZER_01",
+      "summary": "PLC control with touchscreen, programmable sweep bar for square pallets, modular layouts.",
+      "models": ["Gantry palletizer", "Low-level palletizer"],
+      "enters": "Sealed cases, trays, crates, or pails arriving from upstream conveyors.",
+      "process": "Cases are oriented and layered onto pallets via programmable sweep-bar patterns.",
+      "exits": "Square, stable full pallets ready for stretch wrapping and dispatch.",
+      "industries": ["fmcg-consumer-goods", "edible-oil-liquids", "paints-chemicals"],
+      "related": ["stretch-wrappers", "conveyor-systems", "complete-packaging-lines"]
+    },
+    {
+      "slug": "complete-packaging-lines",
+      "name": "Complete packaging lines",
+      "category": "palletize",
+      "anchor": "CP_PRODUCT_COMPLETE_LINE_01",
+      "summary": "Configured lines that erect, pack, seal, wrap, code, convey and palletize.",
+      "models": ["Turnkey end-of-line"],
+      "enters": "Primary filled packs or containers from production.",
+      "process": "Integrated stations connect seamlessly with synchronised conveyors and line controls.",
+      "exits": "Coded, wrapped, palletized loads conveyed to dispatch.",
+      "industries": ["fmcg-consumer-goods", "food-beverage", "edible-oil-liquids"],
+      "related": ["carton-erectors", "case-packers", "palletizers"]
+    },
+    {
+      "slug": "conveyor-systems",
+      "name": "Conveyor systems",
+      "category": "convey",
+      "anchor": "CP_PRODUCT_CONVEYOR_01",
+      "summary": "Roller and belt conveyors that link every machine on the line.",
+      "models": ["Roller", "Belt"],
+      "enters": "Cartons, packs, cases, pails, or pallets at upstream machine exits.",
+      "process": "Transfers, accumulates, elevates, or diverts product smoothly between line stations.",
+      "exits": "Controlled flow delivered to downstream machines or dispatch bays.",
+      "industries": ["food-beverage", "paints-chemicals", "fmcg-consumer-goods"],
+      "related": ["telescopic-conveyors", "truck-loading", "palletizers"]
+    },
+    {
+      "slug": "telescopic-conveyors",
+      "name": "Telescopic conveyors",
+      "category": "convey",
+      "anchor": "CP_PRODUCT_TELESCOPIC_CONVEYOR_01",
+      "summary": "Extendable conveyors for faster loading and unloading.",
+      "models": ["Telescopic"],
+      "enters": "Cases and cartons arriving from dispatch staging or warehouse lanes.",
+      "process": "Boom extends directly into vehicles or containers to reduce manual carry distance.",
+      "exits": "Packs delivered directly to loading operators inside the truck.",
+      "industries": ["engineering-automotive", "fmcg-consumer-goods", "food-beverage"],
+      "related": ["conveyor-systems", "truck-loading", "stretch-wrappers"]
+    },
+    {
+      "slug": "truck-loading",
+      "name": "Truck loading",
+      "category": "convey",
+      "anchor": "CP_PRODUCT_TRUCK_LOADER_01",
+      "summary": "Load cases straight into trucks and containers.",
+      "models": ["Truck loader"],
+      "enters": "Dispatch cartons and packaged goods at dock bays.",
+      "process": "Direct conveying into truck bays for organised, rapid loading.",
+      "exits": "Loaded transport vehicles ready for dispatch.",
+      "industries": ["engineering-automotive", "fmcg-consumer-goods"],
+      "related": ["telescopic-conveyors", "conveyor-systems", "stretch-wrappers"]
+    },
+    {
+      "slug": "checkweighers",
+      "name": "Checkweighers",
+      "category": "code",
+      "anchor": "CP_PRODUCT_CHECKWEIGHER_01",
+      "summary": "In-line weight checking with automatic reject.",
+      "models": ["Check weigher"],
+      "enters": "Individual packs, cartons, or sealed cases moving at line speed.",
+      "process": "Dynamic load-cell weighing verifies target weight and diverts out-of-spec packs.",
+      "exits": "Verified-weight packs continuing downstream; rejected packs isolated.",
+      "industries": ["food-beverage", "pharmaceuticals", "fmcg-consumer-goods"],
+      "related": ["inkjet-printers", "thermal-transfer-overprinters", "case-packers"]
+    },
+    {
+      "slug": "inkjet-printers",
+      "name": "Inkjet printers",
+      "category": "code",
+      "anchor": "CP_PRODUCT_INKJET_01",
+      "summary": "Continuous inkjet for batch, date and MRP coding.",
+      "models": ["Evolution I", "Evolution II"],
+      "enters": "Primary packs, bottles, pouches, or outer cartons passing the printhead.",
+      "process": "Non-contact continuous inkjet prints batch codes, dates, and statutory markings.",
+      "exits": "Legibly coded packs ready for downstream inspection and packing.",
+      "industries": ["food-beverage", "fmcg-consumer-goods", "edible-oil-liquids"],
+      "related": ["checkweighers", "autocoders-handcoders", "thermal-transfer-overprinters"]
+    },
+    {
+      "slug": "autocoders-handcoders",
+      "name": "Autocoders & handcoders",
+      "category": "code",
+      "anchor": "CP_PRODUCT_AUTOCODER_01",
+      "summary": "Contact coding for cartons and labels, automatic or manual.",
+      "models": ["Autocoder", "Handcoder"],
+      "enters": "Corrugated cartons or labels requiring batch or shipping marks.",
+      "process": "Contact print roller applies clear identification text automatically or manually.",
+      "exits": "Marked cartons ready for storage and dispatch.",
+      "industries": ["food-beverage", "fmcg-consumer-goods", "paints-chemicals"],
+      "related": ["inkjet-printers", "carton-sealers", "checkweighers"]
+    },
+    {
+      "slug": "thermal-transfer-overprinters",
+      "name": "Thermal transfer overprinters",
+      "category": "code",
+      "anchor": "CP_PRODUCT_TTO_01",
+      "summary": "High-resolution coding on flexible film.",
+      "models": ["TTO"],
+      "enters": "Flexible packaging film webs prior to pouching, flow-wrapping, or blister sealing.",
+      "process": "Thermal ribbon transfers crisp variable data, barcodes, and batch text onto film.",
+      "exits": "Coded packaging film fed into wrapping or form-fill-seal stations.",
+      "industries": ["pharmaceuticals", "food-beverage", "fmcg-consumer-goods"],
+      "related": ["flow-wrappers", "pharmaceutical-machines", "checkweighers"]
+    },
+    {
+      "slug": "liquid-filling-systems",
+      "name": "Liquid filling systems",
+      "category": "liquid",
+      "anchor": "CP_PRODUCT_LIQUID_FILLING_01",
+      "summary": "Unscramble, rinse, fill and pack bottles in one line.",
+      "models": ["Unscrambler UNB", "Unscrambler UND", "Rinser", "Gravity filling", "High vacuum filling", "Auto packer"],
+      "enters": "Empty bottles or jars and bulk liquid product.",
+      "process": "Containers are unscrambled, rinsed, filled via gravity or high-vacuum heads, and routed to packing.",
+      "exits": "Filled containers feeding sealing, sleeving, and secondary case-packing stations.",
+      "industries": ["edible-oil-liquids", "food-beverage"],
+      "related": ["shrink-sleeve-applicators", "case-packers", "palletizers"]
+    },
+    {
+      "slug": "pharmaceutical-machines",
+      "name": "Pharmaceutical machines",
+      "category": "pharma",
+      "anchor": "CP_PRODUCT_PHARMA_01",
+      "summary": "Blister packing, cartoning and ampoule lines.",
+      "models": ["Blister packaging", "Ampoule ink printing blister line", "Cartoning machine"],
+      "enters": "Tablets, ampoules, vials, and printed folding cartons.",
+      "process": "Products are blister-packed or ampoule-printed and packed into cartons with in-line coding.",
+      "exits": "Cartoned pharmaceutical packs ready for checkweighing and secondary shipping.",
+      "industries": ["pharmaceuticals"],
+      "related": ["thermal-transfer-overprinters", "checkweighers", "carton-sealers"]
+    }
+  ],
+  "industries": [
+    {
+      "slug": "fmcg-consumer-goods",
+      "name": "FMCG & consumer goods",
+      "short": "FMCG",
+      "anchor": "CP_INDUSTRY_FMCG_LINE_01",
+      "packs": "Soaps, detergents, personal care, home care",
+      "summary": "High-volume SKUs need fast changeovers and tight cases. We configure end-of-line systems that pack, wrap and palletize multipacks and shippers at line speed.",
+      "challenges": [
+        "Frequent SKU and pack-size changeovers across multiple shifts.",
+        "Consistent carton squaring and tight wrapping for retail distribution.",
+        "Reducing manual case handling at high line speeds."
+      ],
+      "line": ["Erect", "Pack", "Seal", "Wrap", "Code", "Palletize"],
+      "machines": ["case-packers", "shrink-wrapping", "carton-sealers", "palletizers"]
+    },
+    {
+      "slug": "food-beverage",
+      "name": "Food & beverage",
+      "short": "Food & beverage",
+      "anchor": "CP_INDUSTRY_FOOD_LINE_01",
+      "packs": "Biscuits, snacks, chocolate, bottled drinks",
+      "summary": "Food and beverage lines operate continuously. We integrate packing, checkweighing, traceability coding, and conveying to dispatch.",
+      "challenges": [
+        "Gentle handling of fragile biscuits, pouches, and cartons.",
+        "Reliable in-line weight verification and batch/MRP traceability.",
+        "Continuous conveyor flow from primary packaging to dispatch."
+      ],
+      "line": ["Erect", "Pack", "Seal", "Check", "Code", "Convey"],
+      "machines": ["case-packers", "checkweighers", "inkjet-printers", "conveyor-systems"]
+    },
+    {
+      "slug": "pharmaceuticals",
+      "name": "Pharmaceuticals",
+      "short": "Pharma",
+      "anchor": "CP_INDUSTRY_PHARMA_LINE_01",
+      "packs": "Tablets, ampoules, vials, cartons",
+      "summary": "Pharmaceutical packaging requires accurate handling and clear coding. Blister, cartoning, and ampoule lines paired with in-line checking and coding.",
+      "challenges": [
+        "Accurate blister, ampoule, and carton handling without damage.",
+        "Crisp batch/date printing on flexible film and ampoules.",
+        "Weight verification and secondary case packing consistency."
+      ],
+      "line": ["Blister", "Carton", "Check", "Code", "Pack"],
+      "machines": ["pharmaceutical-machines", "thermal-transfer-overprinters", "checkweighers", "carton-sealers"]
+    },
+    {
+      "slug": "edible-oil-liquids",
+      "name": "Edible oil & liquids",
+      "short": "Edible oil",
+      "anchor": "CP_INDUSTRY_OIL_LINE_01",
+      "packs": "Edible oil, lubricants, juices, bottled liquids",
+      "summary": "From empty bottle to sealed case: unscramble, rinse, fill and pack bottles and jars on an integrated line.",
+      "challenges": [
+        "High-speed bottle unscrambling and accurate fill levels.",
+        "Synchronising upstream filling with downstream case packing.",
+        "Handling heavy multi-bottle cases onto square pallets."
+      ],
+      "line": ["Unscramble", "Rinse", "Fill", "Pack", "Seal", "Palletize"],
+      "machines": ["liquid-filling-systems", "shrink-sleeve-applicators", "case-packers", "palletizers"]
+    },
+    {
+      "slug": "paints-chemicals",
+      "name": "Paints & chemicals",
+      "short": "Paints",
+      "anchor": "CP_INDUSTRY_PAINTS_LINE_01",
+      "packs": "Paint pails, agrochemicals, chemicals",
+      "summary": "Heavy, varied containers require robust handling. We integrate conveying, strapping, stretch wrapping, and palletizing for pails, drums, and cases.",
+      "challenges": [
+        "Handling heavy pails, cans, and uneven container geometries.",
+        "Securing loads against shift during long-distance road transit.",
+        "Durable conveying across industrial plant layouts."
+      ],
+      "line": ["Convey", "Strap", "Palletize", "Stretch wrap"],
+      "machines": ["conveyor-systems", "strapping-machines", "palletizers", "stretch-wrappers"]
+    },
+    {
+      "slug": "engineering-automotive",
+      "name": "Engineering & automotive",
+      "short": "Engineering",
+      "anchor": "CP_INDUSTRY_ENGINEERING_LINE_01",
+      "packs": "Electricals, components, spares",
+      "summary": "Protect boxed components and high-value dispatch goods in transit with strapping, stretch wrapping, and telescopic truck loading.",
+      "challenges": [
+        "Securing heavy component cartons and crates for dispatch.",
+        "Reducing manual carry distances at truck loading bays.",
+        "Unitising mixed dispatch loads for safe transit."
+      ],
+      "line": ["Pack", "Strap", "Stretch wrap", "Load"],
+      "machines": ["strapping-machines", "stretch-wrappers", "telescopic-conveyors", "truck-loading"]
+    }
+  ],
+  "services": [
+    {
+      "slug": "service-contracts-amc",
+      "name": "Service contracts (AMC)",
+      "anchor": "CP_SERVICE_AMC_01",
+      "summary": "Planned maintenance visits designed to keep packaging lines running reliably.",
+      "covers": "Scheduled preventive inspections, mechanical/electrical checkups, and wear assessments.",
+      "audience": "Plants running single Concept Packaging machines or complete integrated end-of-line systems.",
+      "inputsRequired": "Company name, plant location, machine model(s)/serial number(s), and preferred schedule."
+    },
+    {
+      "slug": "spare-parts",
+      "name": "Spare parts",
+      "anchor": "CP_SERVICE_SPARES_01",
+      "summary": "Genuine replacement parts matched to your Concept Packaging machine specifications.",
+      "covers": "OEM wear parts, belts, sealing heads, sensors, and mechanical sub-assemblies.",
+      "audience": "Maintenance and procurement teams stocking critical spares or replacing worn components.",
+      "inputsRequired": "Machine model, serial number (if available), part description/photo, and required quantity."
+    },
+    {
+      "slug": "installation-commissioning",
+      "name": "Installation & commissioning",
+      "anchor": "CP_SERVICE_INSTALL_01",
+      "summary": "On-site setup, line integration, trial runs, and structured handover.",
+      "covers": "Mechanical alignment, utility tie-in verification, controls integration, and site trial runs.",
+      "audience": "New machine installations and plant line expansions.",
+      "inputsRequired": "Project reference, plant address, site readiness status, and target commissioning window."
+    },
+    {
+      "slug": "operator-training",
+      "name": "Operator training",
+      "anchor": "CP_SERVICE_TRAINING_01",
+      "summary": "Practical training for plant operators and maintenance teams on operation and changeovers.",
+      "covers": "Safe machine operation, touchscreen/PLC navigation, SKU changeover procedures, and routine care.",
+      "audience": "Line operators, shift supervisors, and plant maintenance engineers.",
+      "inputsRequired": "Machine type(s), team size, plant location, and training objectives."
+    }
+  ]
+}

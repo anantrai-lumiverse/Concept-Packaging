@@ -1,0 +1,27 @@
+{
+  "name": "concept-packaging-react",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server/standalone.js"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
+    "lucide-react": "^1.89.0",
+    "motion": "^15.0.2",
+    "nodemailer": "^10.6.5",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.93.0",
+    "react-router-dom": "^7.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.0"
+  }
+}

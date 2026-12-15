@@ -1,0 +1,564 @@
+{
+    "collection":  "clients",
+    "governance_note":  "Extracted 62 legacy client logos from CP 2026 archive. Kept on HOLD until client confirms brand names and written publication permission.",
+    "items":  [
+                  {
+                      "slug":  "adani-wilmar",
+                      "display_name":  "Adani Wilmar",
+                      "source_file":  "assets/14a55f3d6c2ee441a09d1eafa4cba510.jpg",
+                      "logo_path":  "./assets/clients/adani-wilmar.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_ADANI_WILMAR",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "cargill",
+                      "display_name":  "Cargill",
+                      "source_file":  "assets/4c7f3227fceb0db49bfe313d0da9a59f.jpg",
+                      "logo_path":  "./assets/clients/cargill.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_CARGILL",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "britannia",
+                      "display_name":  "Britannia",
+                      "source_file":  "assets/3ddadd68f17dbd3037a6417ad87210fd.jpg",
+                      "logo_path":  "./assets/clients/britannia.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_BRITANNIA",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "upl",
+                      "display_name":  "UPL",
+                      "source_file":  "assets/3ed8f45d994f4a9f43d077edb2a55569.jpg",
+                      "logo_path":  "./assets/clients/upl.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_UPL",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "colgate",
+                      "display_name":  "Colgate",
+                      "source_file":  "assets/d4770d16a9b2de639195ba33ab087874.jpg",
+                      "logo_path":  "./assets/clients/colgate.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_COLGATE",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "bisleri",
+                      "display_name":  "Bisleri",
+                      "source_file":  "assets/01c9875b109bcec6f9d88c43742eaf41.jpg",
+                      "logo_path":  "./assets/clients/bisleri.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_BISLERI",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "dabur",
+                      "display_name":  "Dabur",
+                      "source_file":  "assets/f66189e097d692867cc3d71249108b5e.jpg",
+                      "logo_path":  "./assets/clients/dabur.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_DABUR",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "ruchi",
+                      "display_name":  "Ruchi",
+                      "source_file":  "assets/7fc2d72fb98bb45dc4e4a0bb78cdbda6.jpg",
+                      "logo_path":  "./assets/clients/ruchi.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_RUCHI",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "ici-paints",
+                      "display_name":  "ICI Paints",
+                      "source_file":  "assets/f351434c6379ecfa91690bd50c322d1c.jpg",
+                      "logo_path":  "./assets/clients/ici-paints.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_ICI_PAINTS",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "cadbury",
+                      "display_name":  "Cadbury",
+                      "source_file":  "assets/b0b39a7f3194a567d97da89b4c7a69b2.jpg",
+                      "logo_path":  "./assets/clients/cadbury.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_CADBURY",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "fosters",
+                      "display_name":  "Fosters",
+                      "source_file":  "assets/adc5b7393b0e8557619195f43c1194df.jpg",
+                      "logo_path":  "./assets/clients/fosters.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_FOSTERS",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "wockhardt",
+                      "display_name":  "Wockhardt",
+                      "source_file":  "assets/84fe0951b578ce42f7432da2f9e0f860.jpg",
+                      "logo_path":  "./assets/clients/wockhardt.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_WOCKHARDT",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "parle-agro",
+                      "display_name":  "Parle Agro",
+                      "source_file":  "assets/9c47ada1cb4c94d8af6056408b024957.jpg",
+                      "logo_path":  "./assets/clients/parle-agro.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_PARLE_AGRO",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "emami",
+                      "display_name":  "Emami",
+                      "source_file":  "assets/74ea9c39467156dcd5e21567a44d76d1.jpg",
+                      "logo_path":  "./assets/clients/emami.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_EMAMI",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "pepsi",
+                      "display_name":  "Pepsi",
+                      "source_file":  "assets/2252d67da36324e594541ab0c09bd451.jpg",
+                      "logo_path":  "./assets/clients/pepsi.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_PEPSI",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "frito-lay",
+                      "display_name":  "Frito-Lay",
+                      "source_file":  "assets/6a67b3bd797c891974e72c2206e87b63.jpg",
+                      "logo_path":  "./assets/clients/frito-lay.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_FRITO_LAY",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "gillette",
+                      "display_name":  "Gillette",
+                      "source_file":  "assets/784f0d09835261b821a75596a9817617.jpg",
+                      "logo_path":  "./assets/clients/gillette.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_GILLETTE",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "haldiram-s",
+                      "display_name":  "Haldiram’s",
+                      "source_file":  "assets/5b38840fb06f277878a2554c88495092.jpg",
+                      "logo_path":  "./assets/clients/haldiram-s.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_HALDIRAM_S",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "wipro",
+                      "display_name":  "Wipro",
+                      "source_file":  "assets/2e5e8dbb2746794d5ed047e51c901aa5.jpg",
+                      "logo_path":  "./assets/clients/wipro.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_WIPRO",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "havells",
+                      "display_name":  "Havells",
+                      "source_file":  "assets/54c5024951aca1b9eaa81d6442868171.jpg",
+                      "logo_path":  "./assets/clients/havells.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_HAVELLS",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "warana",
+                      "display_name":  "Warana",
+                      "source_file":  "assets/4e700931afc5f3f5b48452ceedeb6946.jpg",
+                      "logo_path":  "./assets/clients/warana.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_WARANA",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "ibp",
+                      "display_name":  "IBP",
+                      "source_file":  "assets/efcdb8ca586724b6824668d8c9b49eb2.jpg",
+                      "logo_path":  "./assets/clients/ibp.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_IBP",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "itc",
+                      "display_name":  "ITC",
+                      "source_file":  "assets/903fdb1a492869b9db1b936684daae41.jpg",
+                      "logo_path":  "./assets/clients/itc.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_ITC",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "kellogg-s",
+                      "display_name":  "Kellogg’s",
+                      "source_file":  "assets/7db4a226a7c7d6e3a8af143e968fe80a.jpg",
+                      "logo_path":  "./assets/clients/kellogg-s.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_KELLOGG_S",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "heinz",
+                      "display_name":  "Heinz",
+                      "source_file":  "assets/0208da2813881218a121461b241c37f7.jpg",
+                      "logo_path":  "./assets/clients/heinz.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_HEINZ",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "moser-baer",
+                      "display_name":  "Moser Baer",
+                      "source_file":  "assets/7364ed911e6248221049d16ff88ad521.jpg",
+                      "logo_path":  "./assets/clients/moser-baer.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_MOSER_BAER",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "unilever",
+                      "display_name":  "Unilever",
+                      "source_file":  "assets/15c8fc8fd958cd37ab2e0243faaaa3fe.jpg",
+                      "logo_path":  "./assets/clients/unilever.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_UNILEVER",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "sun-pharma",
+                      "display_name":  "Sun Pharma",
+                      "source_file":  "assets/127748c1c176d44e0623b821acaa8309.jpg",
+                      "logo_path":  "./assets/clients/sun-pharma.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_SUN_PHARMA",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "mtr",
+                      "display_name":  "MTR",
+                      "source_file":  "assets/f5c587effb5066372bab539add5715c1.jpg",
+                      "logo_path":  "./assets/clients/mtr.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_MTR",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "nestl",
+                      "display_name":  "Nestlé",
+                      "source_file":  "assets/1f6e962e8758515097cbd84f535ba31e.jpg",
+                      "logo_path":  "./assets/clients/nestl.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_NESTL",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "parle",
+                      "display_name":  "Parle",
+                      "source_file":  "assets/46ab73b9d4fed1221b9d8c9db570112e.jpg",
+                      "logo_path":  "./assets/clients/parle.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_PARLE",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "p-g",
+                      "display_name":  "P\u0026G",
+                      "source_file":  "assets/e00b3dbffe8280f0b76d5c183e190c38.jpg",
+                      "logo_path":  "./assets/clients/p-g.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_P_G",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "perfetti-van-melle",
+                      "display_name":  "Perfetti Van Melle",
+                      "source_file":  "assets/36bcdb813cac375b4451ca59d2a613f7.jpg",
+                      "logo_path":  "./assets/clients/perfetti-van-melle.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_PERFETTI_VAN_MELLE",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "priyagold",
+                      "display_name":  "Priyagold",
+                      "source_file":  "assets/5e21f800b4e875c23defe2f4990901b4.jpg",
+                      "logo_path":  "./assets/clients/priyagold.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_PRIYAGOLD",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "dukes",
+                      "display_name":  "Dukes",
+                      "source_file":  "assets/831e9df2ce365582cdd9a1544fbef0a7.jpg",
+                      "logo_path":  "./assets/clients/dukes.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_DUKES",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "united-spirits",
+                      "display_name":  "United Spirits",
+                      "source_file":  "assets/9f3961055a3833ff3b04159860ac3303.jpg",
+                      "logo_path":  "./assets/clients/united-spirits.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_UNITED_SPIRITS",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "castrol",
+                      "display_name":  "Castrol",
+                      "source_file":  "assets/c7654a2bee6b38c87a18b1edb7edf869.jpg",
+                      "logo_path":  "./assets/clients/castrol.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_CASTROL",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "sabmiller-india",
+                      "display_name":  "SABMiller India",
+                      "source_file":  "assets/338e6891822496672dfd8d637851d878.jpg",
+                      "logo_path":  "./assets/clients/sabmiller-india.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_SABMILLER_INDIA",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "top-ramen",
+                      "display_name":  "Top Ramen",
+                      "source_file":  "assets/9c1333a866b1e934f8ae0300f9116f47.jpg",
+                      "logo_path":  "./assets/clients/top-ramen.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_TOP_RAMEN",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "gokul",
+                      "display_name":  "Gokul",
+                      "source_file":  "assets/c949fc4ffea580997e257b4f4bb1a851.jpg",
+                      "logo_path":  "./assets/clients/gokul.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_GOKUL",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "gulf-oil",
+                      "display_name":  "Gulf Oil",
+                      "source_file":  "assets/6b828ec7c5a0b0cc0e8ba0a96896036e.jpg",
+                      "logo_path":  "./assets/clients/gulf-oil.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_GULF_OIL",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "saint-gobain",
+                      "display_name":  "Saint-Gobain",
+                      "source_file":  "assets/9dba52337c8b1e137b41c7760675c772.jpg",
+                      "logo_path":  "./assets/clients/saint-gobain.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_SAINT_GOBAIN",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "seagram-india",
+                      "display_name":  "Seagram India",
+                      "source_file":  "assets/39ecd9ea2fa38c9150775bcb713f9ac7.jpg",
+                      "logo_path":  "./assets/clients/seagram-india.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_SEAGRAM_INDIA",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "pidilite",
+                      "display_name":  "Pidilite",
+                      "source_file":  "assets/01c458e98ac1fd1ab94137ac042f9487.jpg",
+                      "logo_path":  "./assets/clients/pidilite.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_PIDILITE",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "johnson-johnson",
+                      "display_name":  "Johnson \u0026 Johnson",
+                      "source_file":  "assets/db6ace8a27f1e84ca61ab2d1a8f9136d.jpg",
+                      "logo_path":  "./assets/clients/johnson-johnson.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_JOHNSON_JOHNSON",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "baxter",
+                      "display_name":  "Baxter",
+                      "source_file":  "assets/3eb7a50896d97533367fd1ab96237607.jpg",
+                      "logo_path":  "./assets/clients/baxter.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_BAXTER",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "coca-cola",
+                      "display_name":  "Coca-Cola",
+                      "source_file":  "assets/898a96f4827aa3c5320b402d267d9403.jpg",
+                      "logo_path":  "./assets/clients/coca-cola.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_COCA_COLA",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "3m",
+                      "display_name":  "3M",
+                      "source_file":  "assets/16b718ae7f467ae298820b1b007faf6f.jpg",
+                      "logo_path":  "./assets/clients/3m.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_3M",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "balaji-wafers",
+                      "display_name":  "Balaji Wafers",
+                      "source_file":  "assets/b5b4441e0fa20211fce6478aec463521.jpg",
+                      "logo_path":  "./assets/clients/balaji-wafers.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_BALAJI_WAFERS",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "akzonobel",
+                      "display_name":  "AkzoNobel",
+                      "source_file":  "assets/0ec8dcb3ccae2ec4b3bbf43068858a26.jpg",
+                      "logo_path":  "./assets/clients/akzonobel.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_AKZONOBEL",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "everest",
+                      "display_name":  "Everest",
+                      "source_file":  "assets/640d9f167e8e39ef0660d1867c16e19c.jpg",
+                      "logo_path":  "./assets/clients/everest.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_EVEREST",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "carlsberg",
+                      "display_name":  "Carlsberg",
+                      "source_file":  "assets/bf35bd7ce34b1121052607cccc6de935.jpg",
+                      "logo_path":  "./assets/clients/carlsberg.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_CARLSBERG",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "cavinkare",
+                      "display_name":  "CavinKare",
+                      "source_file":  "assets/29f32be23a3e9ff839123541e7e6622d.jpg",
+                      "logo_path":  "./assets/clients/cavinkare.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_CAVINKARE",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "zydus-cadila",
+                      "display_name":  "Zydus Cadila",
+                      "source_file":  "assets/f4516f6b99d097f98e0841905eb0cbec.jpg",
+                      "logo_path":  "./assets/clients/zydus-cadila.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_ZYDUS_CADILA",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "tata",
+                      "display_name":  "Tata",
+                      "source_file":  "assets/189817212b31c623f9b010d61a391468.jpg",
+                      "logo_path":  "./assets/clients/tata.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_TATA",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "bisk-farm",
+                      "display_name":  "Bisk Farm",
+                      "source_file":  "assets/5a7bcee22bbc82373f45a1b6cff3d2b0.jpg",
+                      "logo_path":  "./assets/clients/bisk-farm.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_BISK_FARM",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "godrej",
+                      "display_name":  "Godrej",
+                      "source_file":  "assets/f19641ecc91740e138af0a247b62f053.jpg",
+                      "logo_path":  "./assets/clients/godrej.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_GODREJ",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "amul",
+                      "display_name":  "Amul",
+                      "source_file":  "assets/b7c0411124700cecc784b64574c891f2.jpg",
+                      "logo_path":  "./assets/clients/amul.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_AMUL",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "mother-dairy",
+                      "display_name":  "Mother Dairy",
+                      "source_file":  "assets/874d26c7f0686e91a448f732b9904a39.jpg",
+                      "logo_path":  "./assets/clients/mother-dairy.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_MOTHER_DAIRY",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "inbisco",
+                      "display_name":  "Inbisco",
+                      "source_file":  "assets/481156d1663fa6af02bc570e6cee0b17.jpg",
+                      "logo_path":  "./assets/clients/inbisco.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_INBISCO",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "ferrero",
+                      "display_name":  "Ferrero",
+                      "source_file":  "assets/587edfe938a79f42efd5fd4cdcf1b39f.jpg",
+                      "logo_path":  "./assets/clients/ferrero.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_FERRERO",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  },
+                  {
+                      "slug":  "badshah",
+                      "display_name":  "Badshah",
+                      "source_file":  "assets/fcb98db72fc01d3ba308ea9e362d2758.jpg",
+                      "logo_path":  "./assets/clients/badshah.jpg",
+                      "logo_anchor":  "CP_CUSTOMER_LOGO_BADSHAH",
+                      "permission_recorded":  false,
+                      "approval_status":  "hold"
+                  }
+              ]
+}

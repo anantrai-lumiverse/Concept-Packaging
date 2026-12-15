@@ -1,0 +1,550 @@
+/**
+ * Request a Quote (/request-a-quote/)
+ * Customer-facing RFQ layout: 8-column form + 4-column sticky engineering card.
+ * Strict boxy industrial geometry — zero consumer-SaaS rounded corners.
+ */
+
+/* Page Header Block (Max-width 1200px, pt-10 pb-8) */
+.cpq-hero {
+  background: var(--cp-white);
+  padding-block: clamp(32px, 4.5vw, 56px) clamp(16px, 2.5vw, 28px);
+  max-width: 1200px;
+  margin-inline: auto;
+}
+
+.cpq-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+@media (min-width: 768px) {
+  .cpq-container {
+    padding-inline: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cpq-container {
+    padding-inline: 32px;
+  }
+}
+
+.cpq-hero__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.cpq-eyebrow {
+  font-family: var(--cp-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cp-blue);
+}
+
+.cpq-hero h1 {
+  margin: 0;
+  font-family: var(--cp-font-display);
+  font-weight: 900;
+  font-size: clamp(2.125rem, 3.5vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--cp-navy);
+}
+
+.cpq-lede {
+  margin: 0;
+  font-family: var(--cp-font-body);
+  font-size: 16px;
+  color: var(--cp-ink-muted);
+}
+
+/* Contextual Pre-Selection Strip */
+.cpq-context-pill {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 4px 8px 4px 10px;
+  border-left: 4px solid var(--cp-navy);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-none);
+  background: var(--cp-sky);
+  color: var(--cp-ink);
+  font-size: 13px;
+  line-height: 1.4;
+  max-width: 100%;
+}
+
+.cpq-context-pill[aria-hidden="false"] {
+  display: flex;
+}
+
+.cpq-context-pill__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  border-radius: var(--cp-radius-none);
+  background: var(--cp-navy);
+  color: var(--cp-white);
+}
+
+.cpq-context-pill__dismiss {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: var(--cp-radius-none);
+  background: transparent;
+  color: var(--cp-ink);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---- Form Card ---- */
+.cpq-body {
+  background: var(--cp-white);
+  padding-block: clamp(48px, 6vw, 88px);
+}
+
+.cpq-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--cp-space-8);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .cpq-layout {
+    grid-template-columns: 1fr 4fr;
+    align-items: start;
+  }
+}
+
+.cpq-form-card,
+.cpq-trust {
+  grid-column: 1 / -1;
+}
+
+/* ---- Left Column: Tactile Engineering Form Box ---- */
+.cpq-form-card {
+  background: var(--cp-surface);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-none);
+  padding: var(--cp-space-6);
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .cpq-form-card {
+    padding: var(--cp-space-8);
+  }
+}
+
+/* Field Grid (grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-5) */
+.cpq-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--cp-space-6);
+}
+
+@media (min-width: 768px) {
+  .cpq-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--cp-space-5) var(--cp-space-6);
+  }
+}
+
+.cpq-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-1.5);
+}
+
+.cpq-label {
+  font-family: var(--cp-font-display);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--cp-ink);
+  margin-bottom: var(--cp-space-0.5);
+}
+
+.cpq-label .cpq-required {
+  color: var(--cp-danger);
+  font-size: 12px;
+  margin-left: var(--cp-space-1);
+}
+
+/* Form Controls: h-[46px], bg-white, border border-[#B8C4D4], rounded-none */
+.cpq-control {
+  height: 46px;
+  width: 100%;
+  padding: 0 10px;
+  background: var(--cp-white);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-none);
+  font-family: var(--cp-font-body);
+  font-size: 15px;
+  font-style: normal;
+  color: var(--cp-ink);
+  line-height: 1.4;
+  transition: border-color var(--cp-duration-fast) var(--cp-ease);
+}
+
+.cpq-control:hover:not(:disabled) {
+  border-color: var(--cp-sky-subtle);
+}
+
+.cpq-control:focus-visible {
+  outline: 2px solid var(--cp-navy);
+  outline-offset: 1px;
+  border-color: var(--cp-navy);
+}
+
+.cpq-control.is-invalid {
+  border-color: var(--cp-danger);
+  background: #fef2f2;
+}
+
+.cpq-control:disabled {
+  background: var(--cp-surface-sunken);
+  color: var(--cp-ink-muted);
+  cursor: wait;
+}
+
+/* Select styling */
+.cpq-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='var(--cp-navy)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+  font-family: var(--cp-font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--cp-ink);
+  border-radius: var(--cp-radius-none);
+}
+
+/* Textarea */
+.cpq-textarea {
+  min-height: 104px;
+  padding: 10px;
+  background: var(--cp-white);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-none);
+  font-family: var(--cp-font-body);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cp-ink);
+  resize: vertical;
+}
+
+/* Quick Insert Chips: rounded-none, border border-[#CBD5E1], bg-white, hover border-[#022B55] */
+.cpq-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 12px;
+  background: var(--cp-white);
+  border: 1px solid var(--cp-border);
+  border-radius: var(--cp-radius-none);
+  font-family: var(--cp-font-display);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--cp-ink);
+  cursor: pointer;
+  transition: border-color var(--cp-duration-fast) var(--cp-ease);
+}
+
+.cpq-chip:hover {
+  border-color: var(--cp-navy);
+  color: var(--cp-navy);
+}
+
+.cpq-chip:focus-visible {
+  outline: 2px solid var(--cp-navy);
+  outline-offset: 1px;
+}
+
+/* Privacy Policy Link Style */
+.cpq-privacy-policy {
+  font-size: 14px;
+  color: var(--cp-ink);
+  margin-top: var(--cp-space-2);
+}
+
+.cpq-privacy-text {
+  color: var(--cp-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cpq-privacy-text a {
+  color: var(--cp-navy);
+  text-decoration: underline;
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.cpq-privacy-text a:hover {
+  color: var(--cp-blue);
+  text-decoration: none;
+}
+
+/* Submit Button: rounded-none, bg-[#022B55], hover bg-[#003E7B] */
+.cpq-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  background: var(--cp-navy);
+  color: var(--cp-white);
+  font-family: var(--cp-font-display);
+  font-weight: 900;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 0;
+  border-radius: var(--cp-radius-none);
+  cursor: pointer;
+  transition: background-color var(--cp-duration-fast) var(--cp-ease);
+}
+
+.cpq-submit:hover:not(:disabled) {
+  background: var(--cp-blue);
+}
+
+.cpq-submit:focus-visible {
+  outline: 2px solid var(--cp-navy);
+  outline-offset: 1px;
+}
+
+.cpq-submit:disabled {
+  opacity: 0.78;
+  cursor: wait;
+}
+
+/* Honeypot */
+.cpq-honeypot {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Alerts */
+.cpq-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: var(--cp-space-3) var(--cp-space-4);
+  border: 1px solid var(--cp-danger);
+  border-radius: var(--cp-radius-none);
+  background: #fef2f2;
+  color: var(--cp-danger);
+  font-family: var(--cp-font-body);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cpq-alert strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.cpq-alert p {
+  margin: 4px 0 0;
+}
+
+/* Trust Card: #022B55, rounded-none, p-7, items-start */
+.cpq-trust {
+  background: var(--cp-navy);
+  color: var(--cp-white);
+  padding: var(--cp-space-7);
+  border-radius: var(--cp-radius-none);
+  min-width: 0;
+}
+
+.cpq-trust__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-6);
+  height: 100%;
+}
+
+.cpq-trust__eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cp-sky-label);
+}
+
+.cpq-trust h2 {
+  margin: 0;
+  font-family: var(--cp-font-display);
+  font-weight: 900;
+  font-size: clamp(22px, 2vw, 28px);
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--cp-white);
+}
+
+.cpq-trust__lede {
+  margin: 0;
+  font-family: var(--cp-font-body);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cp-sky-muted);
+}
+
+/* Trust Sections separated by border-t border-white/15 pt-5 mt-5 */
+.cpq-trust__section {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: var(--cp-space-5);
+  margin-top: var(--cp-space-5);
+}
+
+/* Call the Desk: phone links + WhatsApp CTA */
+.cpq-trust__phones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cp-space-2);
+}
+
+.cpq-trust__phone {
+  font-family: var(--cp-font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cp-white);
+  text-decoration: none;
+}
+
+.cpq-trust__phone:hover {
+  color: var(--cp-sky);
+}
+
+/* WhatsApp CTA: sharp rounded-none, bg-[#16A34A] hover bg-[#15803D] */
+.cpq-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  background: var(--cp-wa-bg);
+  color: var(--cp-wa-ink);
+  font-family: var(--cp-font-display);
+  font-weight: 900;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: var(--cp-radius-none);
+  margin-top: var(--cp-space-3);
+  cursor: pointer;
+  transition: background-color var(--cp-duration-fast) var(--cp-ease);
+}
+
+.cpq-whatsapp:hover {
+  background: #15803D;
+}
+
+/* Email & Office */
+.cpq-trust__link {
+  font-family: var(--cp-font-body);
+  font-size: 15px;
+  color: var(--cp-sky-muted);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.cpq-trust__link:hover {
+  color: var(--cp-white);
+}
+
+.cpq-trust__address {
+  margin: 0;
+  font-style: normal;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--cp-sky-muted);
+}
+
+/* Helpful to Include: crisp checkmark items */
+.cpq-trust__checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cpq-trust__checklist li {
+  display: flex;
+  align-items: center;
+  gap: var(--cp-space-2);
+  font-size: 14px;
+  color: var(--cp-sky-muted);
+}
+
+.cpq-trust__checklist li svg {
+  flex: 0 0 auto;
+  color: var(--cp-sky);
+}
+
+/* Foot note — REMOVED: no unapproved SLA promises */
+
+/* ---- Right Column (4col trust card) already styled above ---- */
+
+/* Responsive: at 1024px, layout switches to 1fr 4fr */
+@media (min-width: 1024px) {
+  .cpq-layout {
+    grid-template-columns: 1fr 4fr;
+  }
+
+  .cpq-form-card,
+  .cpq-trust {
+    grid-column: auto;
+  }
+
+  .cpq-form-card {
+    order: 1;
+  }
+
+  .cpq-trust {
+    order: 2;
+    position: sticky;
+    top: 24px;
+    align-self: start;
+  }
+}
+/* No blue focus box or glow for mouse and touch. A ring shows only while moving with the Tab key. */
+html { -webkit-tap-highlight-color: transparent; }
+[tabindex="-1"]:focus { outline: none !important; }
+html:not(.cp-keyboard) :focus,
+html:not(.cp-keyboard) :focus-visible { outline: none !important; }
+html:not(.cp-keyboard) .cp-input:focus,
+html:not(.cp-keyboard) .cp-select:focus,
+html:not(.cp-keyboard) .cp-textarea:focus,
+html:not(.cp-keyboard) .cpq-control:focus { box-shadow: none; }

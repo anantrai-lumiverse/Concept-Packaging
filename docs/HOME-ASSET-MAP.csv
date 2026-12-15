@@ -1,0 +1,18 @@
+filename,dimensions,type,section_usage,source_origin,approval_status
+cp-logo-primary.png,364x66,image/png,Header brand logo,CP 2026 / Home v2 (3344574e...png),approved
+cp-logo-footer.png,364x66,image/png,Footer inverse logo,CP 2026 / Home v2 (3fcc6989...png),approved
+cp-liquid-filling-line.jpg,1600x900,image/jpeg,Home hero / Liquid upstream / Edible oil industry / Video 1,CP 2026 / Home v2 (8415ac9b...jpg),approved
+cp-hero-line-video.mp4,1280x720,video/mp4,Home hero background video (muted autoplay),CP 2026 / Home v2 (97a28231...mp4),approved
+assets/clients/*.jpg (62 files),130x87,image/jpeg,Section 04 Brands that trust us (15-per-page),CP 2026 / Home v2,hold (pending client permission)
+cp-industry-fmcg.jpg,1280x960,image/jpeg,Industry Swap: FMCG,Wikimedia Commons (Krostitzer Abfuellung),illustrative (web)
+cp-industry-food.jpg,1280x960,image/jpeg,Industry Swap: Food & Beverage,Wikimedia Commons (SSF bakery line),illustrative (web)
+cp-industry-pharma.jpg,1280x960,image/jpeg,Industry Swap: Pharmaceuticals,Wikimedia Commons (Blister pack),illustrative (web)
+cp-industry-paints.jpg,1280x703,image/jpeg,Industry Swap: Paints & Chemicals,Wikimedia Commons (Barrels sealants),illustrative (web)
+cp-industry-engineering.jpg,1280x960,image/jpeg,Industry Swap: Engineering & Auto,Wikimedia Commons (Assembly line),illustrative (web)
+cp-service-amc.jpg,1280x851,image/jpeg,Services: AMC,Wikimedia Commons (Control panel display),illustrative (web)
+cp-service-spares.jpg,1280x720,image/jpeg,Services: Spare parts,Wikimedia Commons (Screw shaft spares),illustrative (web)
+cp-service-install.jpg,1280x960,image/jpeg,Services: Install & commissioning,Wikimedia Commons (Control panel),illustrative (web)
+cp-service-training.jpg,1280x853,image/jpeg,Services: Operator training,Wikimedia Commons (Worker HMI panel),illustrative (web)
+cp-palletizers.jpg,1280x960,image/jpeg,Video 2 & Palletizers,Wikimedia Commons (Robotics palletizing),illustrative (web)
+cp-case-packers.jpg,1280x853,image/jpeg,Video 3 & Case packers,Wikimedia Commons (Packages conveyor),illustrative (web)
+cp-telescopic-conveyors.jpg,1280x966,image/jpeg,Video 4 & Telescopic conveyors,Wikimedia Commons (Accordion conveyor),illustrative (web)

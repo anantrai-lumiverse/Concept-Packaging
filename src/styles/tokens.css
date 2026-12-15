@@ -1,0 +1,159 @@
+/**
+ * Concept Packaging Website — Design Tokens (PROVISIONAL)
+ *
+ * Provenance:
+ * - Sampled from supplied reference mockups (Home_v2.dc.html, Home_v3.dc.html, Products.dc.html, Industries.dc.html)
+ * - Aligned with 04-UI-UX-SYSTEM.md and 09-RESPONSIVE-UI-UX-SPECIFICATION.md
+ * - Status: PROVISIONAL pending client brand sign-off on exact hex values and accent approval.
+ */
+
+:root {
+  /* -------------------------------------------------------------------------
+   * 1. Brand & Functional Colours (Provisional — sampled from mockups)
+   * ------------------------------------------------------------------------- */
+  --cp-navy: #022b55;           /* Deep industrial navy (--brand-deep) */
+  --cp-navy-950: #011a33;       /* Footer / hero deep shadow */
+  --cp-blue: #003e7b;           /* Primary brand & action blue (--brand) */
+  --cp-blue-hover: #022b55;     /* Primary hover */
+  --cp-blue-gradient-end: #0a4e92;
+  --cp-sky: #7db2f0;            /* High-contrast accent on dark navy surfaces */
+  --cp-sky-muted: #c3d2e4;      /* Body/secondary copy on dark navy (>= 8:1 on #022b55) */
+  --cp-sky-subtle: #dce5ef;     /* Lead copy on dark navy */
+  --cp-sky-label: #b6cbe3;      /* Eyebrow labels on dark navy (>= 6.5:1 on #003e7b) */
+  --cp-navy-border: #214e8a;    /* Subtle divider on navy surfaces */
+  --cp-navy-control-border: #3b5f8f;
+
+  /* Optional accent — PENDING CLIENT APPROVAL (04-UI-UX-SYSTEM.md §3) */
+  --cp-amber-provisional: #f5a300;
+  --cp-on-amber: #1a1200;
+
+  /* Neutrals */
+  --cp-white: #ffffff;
+  --cp-surface: #ffffff;
+  --cp-surface-sunken: #f3f5f8;
+  --cp-steel-tint: #e9ecf0;
+  --cp-steel: #cccccc;
+  --cp-border: #c5ccd6;
+  --cp-border-strong: #7a8797;
+  --cp-ink: #14202e;
+  --cp-ink-muted: #4a5868;
+
+  /* Semantic / Status */
+  --cp-success: #1e7a4c;
+  --cp-success-bg: #eef7f2;
+  --cp-success-border: #9bcbb2;
+
+  --cp-danger: #b3261e;
+  --cp-danger-bg: #fdf1f0;
+  --cp-danger-border: #e5a5a1;
+
+  --cp-warning: #8a5300;
+  --cp-warning-bg: #fef7e8;
+  --cp-warning-border: #e6c178;
+
+  --cp-info: #003e7b;
+  --cp-info-bg: #eff4fa;
+  --cp-info-border: #a6c3e4;
+
+  /* WhatsApp integration colours (enabled only once number is confirmed) */
+  --cp-wa-bg: #25d366;
+  --cp-wa-hover: #1ebe5a;
+  --cp-wa-ink: #08341a;
+
+  /* Focus ring — visible on both light and dark surfaces */
+  --cp-focus-ring: #4c8fd9;
+  --cp-focus-ring-dark: #7db2f0;
+  --cp-focus-offset: 2px;
+
+  /* -------------------------------------------------------------------------
+   * 2. Typography (Barlow Semi Condensed headings, Barlow body per Home v2)
+   * ------------------------------------------------------------------------- */
+  --cp-font-display: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --cp-font-body: "Barlow", Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --cp-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid scale aligned to 09-RESPONSIVE-UI-UX-SPECIFICATION.md §4.2 */
+  --cp-text-display: clamp(2rem, 4.4vw, 3.5rem);     /* 32px -> 56px */
+  --cp-text-h1: clamp(2rem, 3.6vw, 3rem);           /* 32px -> 48px */
+  --cp-text-h2: clamp(1.5rem, 2.5vw, 2.125rem);     /* 24px -> 34px */
+  --cp-text-h3: clamp(1.125rem, 1.5vw, 1.375rem);   /* 18px -> 22px */
+  --cp-text-lede: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  --cp-text-body: 1rem;                             /* 16px minimum */
+  --cp-text-sm: 0.875rem;                           /* 14px */
+  --cp-text-xs: 0.75rem;                            /* 12px */
+
+  --cp-lh-tight: 1.08;
+  --cp-lh-heading: 1.2;
+  --cp-lh-body: 1.6;
+
+  /* -------------------------------------------------------------------------
+   * 3. Spacing Scale (4, 8, 12, 16, 24, 32, 48, 64, 80, 96 px)
+   * ------------------------------------------------------------------------- */
+  --cp-space-1: 0.25rem;   /* 4px */
+  --cp-space-2: 0.5rem;    /* 8px */
+  --cp-space-3: 0.75rem;   /* 12px */
+  --cp-space-4: 1rem;      /* 16px */
+  --cp-space-6: 1.5rem;    /* 24px */
+  --cp-space-8: 2rem;      /* 32px */
+  --cp-space-12: 3rem;     /* 48px */
+  --cp-space-16: 4rem;     /* 64px */
+  --cp-space-20: 5rem;     /* 80px */
+  --cp-space-24: 6rem;     /* 96px */
+
+  /* Section rhythm & containers (09-RESPONSIVE-UI-UX-SPECIFICATION.md §4.1) */
+  --cp-container-max: 1240px;
+  --cp-gutter: var(--cp-space-4);                   /* 16px mobile -> 24px tablet -> 32px desktop */
+  --cp-section-pad-y: clamp(3rem, 5vw, 5.5rem);     /* 48px -> 88px */
+  --cp-grid-gap: var(--cp-space-4);                 /* 16px -> 24px */
+
+  /* -------------------------------------------------------------------------
+   * 4. Radii, Borders, Shadows, Icons & Z-Index
+   * ------------------------------------------------------------------------- */
+  --cp-radius-none: 0px;
+  --cp-radius-sm: 2px;
+  --cp-radius-md: 4px;
+  --cp-radius-pill: 999px;
+
+  --cp-border-width: 1px;
+  --cp-border-accent-width: 3px;
+
+  --cp-shadow-card: 0 1px 2px rgba(0, 19, 43, 0.14);
+  --cp-shadow-header: 0 2px 10px rgba(2, 43, 85, 0.06);
+  --cp-shadow-dropdown: 0 18px 40px rgba(2, 43, 85, 0.16);
+  --cp-shadow-floating: 0 10px 24px rgba(1, 29, 58, 0.28);
+
+  --cp-icon-size-sm: 16px;
+  --cp-icon-size-md: 20px;
+  --cp-icon-size-lg: 24px;
+  --cp-icon-stroke: 1.8;
+
+  --cp-touch-target: 44px;
+
+  --cp-z-base: 1;
+  --cp-z-sticky: 20;
+  --cp-z-header: 30;
+  --cp-z-dropdown: 40;
+  --cp-z-floating: 45;
+  --cp-z-drawer: 60;
+  --cp-z-skip: 100;
+
+  /* -------------------------------------------------------------------------
+   * 5. Motion (150–250ms per 04-UI-UX-SYSTEM.md §8)
+   * ------------------------------------------------------------------------- */
+  --cp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cp-duration-fast: 150ms;
+  --cp-duration-base: 220ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --cp-gutter: var(--cp-space-6); /* 24px tablet */
+    --cp-grid-gap: var(--cp-space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --cp-gutter: var(--cp-space-8); /* 32px desktop */
+  }
+}

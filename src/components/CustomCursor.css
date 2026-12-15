@@ -1,0 +1,338 @@
+/* Native cursor is hidden only while the custom one is running */
+html.cp-cursor-on,
+html.cp-cursor-on * {
+  cursor: none !important;
+}
+
+html.cp-cursor-on :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"]), textarea, [contenteditable="true"]) {
+  cursor: text !important;
+}
+
+html.cp-cursor-on :is(select, select *) {
+  cursor: pointer !important;
+}
+
+.cp-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.cp-cursor.is-visible {
+  opacity: 1;
+}
+
+.cp-cursor.is-native {
+  opacity: 0;
+}
+
+.cp-cursor__follow,
+.cp-cursor__burst {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.cp-cursor__follow {
+  will-change: transform;
+}
+
+/* The middle of the box is the click point */
+.cp-cursor__tilt {
+  position: relative;
+  width: 36px;
+  height: 38px;
+  margin: -21px 0 0 -18px;
+}
+
+.cp-cursor__scale {
+  transform-origin: 50% 55%;
+  transition: transform 0.35s cubic-bezier(0.34, 1.6, 0.64, 1), opacity 0.15s ease;
+}
+
+.cp-cursor__img {
+  display: block;
+  width: 36px;
+  height: 38px;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(2, 24, 48, 0.3));
+}
+
+/* ---- Flaps ---- */
+.cp-box__lid,
+.cp-box__inside,
+.cp-box__flap {
+  transition: opacity 0.18s ease, transform 0.35s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+.cp-box__inside,
+.cp-box__flap {
+  opacity: 0;
+}
+
+.cp-box__flap--left {
+  transform: translate(5px, 9px) scale(0.7);
+  transform-origin: 19px 18px;
+}
+
+.cp-box__flap--right {
+  transform: translate(-5px, 9px) scale(0.7);
+  transform-origin: 45px 18px;
+}
+
+.cp-cursor:is([data-state="button"], [data-state="quote"]) .cp-box__lid {
+  opacity: 0;
+}
+
+.cp-cursor:is([data-state="button"], [data-state="quote"]) :is(.cp-box__inside, .cp-box__flap) {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- States ---- */
+.cp-cursor[data-state="default"] .cp-cursor__idle {
+  animation: cp-cursor-float 2.6s ease-in-out infinite;
+}
+
+.cp-cursor[data-state="button"] .cp-cursor__scale {
+  transform: scale(1.3);
+}
+
+.cp-cursor[data-state="button"] .cp-cursor__idle {
+  animation: cp-cursor-bounce 0.8s ease-in-out infinite;
+}
+
+.cp-cursor[data-state="product"] .cp-cursor__scale {
+  transform: scale(1.2) rotate(-12deg);
+}
+
+.cp-cursor[data-state="navigation"] .cp-cursor__scale {
+  transform: scale(1.1) rotate(8deg);
+}
+
+.cp-cursor[data-state="link"] .cp-cursor__scale {
+  transform: scale(1.1) rotate(14deg);
+}
+
+.cp-cursor[data-state="image"] .cp-cursor__scale {
+  transform: scale(0.95);
+}
+
+.cp-cursor[data-state="hover"] .cp-cursor__scale {
+  transform: scale(1.18) rotate(-6deg);
+}
+
+.cp-cursor[data-state="hover"] .cp-cursor__idle {
+  animation: cp-cursor-float 1.4s ease-in-out infinite;
+}
+
+/* Over checkboxes and their labels the box shrinks out of the way */
+.cp-cursor[data-state="input"] .cp-cursor__scale {
+  transform: scale(0.6);
+}
+
+/* ---- Extras ---- */
+.cp-cursor__spark,
+.cp-cursor__badge,
+.cp-cursor__trail {
+  position: absolute;
+  opacity: 0;
+}
+
+.cp-cursor__spark {
+  width: 9px;
+  height: 9px;
+  background: #ffc94d;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+
+.cp-cursor__spark--a {
+  top: -6px;
+  right: -6px;
+}
+
+.cp-cursor__spark--b {
+  bottom: 0;
+  left: -8px;
+}
+
+.cp-cursor[data-state="product"] .cp-cursor__spark {
+  animation: cp-cursor-twinkle 1.3s ease-in-out infinite;
+}
+
+.cp-cursor[data-state="product"] .cp-cursor__spark--b {
+  animation-delay: 0.6s;
+}
+
+/* Speed lines, pointing back along the direction of travel */
+.cp-cursor__trail {
+  top: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  margin: -1px 0 0 -52px;
+  transform-origin: 52px 1px;
+  background: linear-gradient(90deg, rgba(201, 143, 82, 0), #c98f52);
+  box-shadow: 0 -8px 0 rgba(201, 143, 82, 0.45), 0 8px 0 rgba(201, 143, 82, 0.45);
+  border-radius: 2px;
+  transition: opacity 0.2s ease;
+}
+
+.cp-cursor.is-fast:not([data-state="input"]) .cp-cursor__trail {
+  opacity: 0.8;
+}
+
+/* Yellow impact on click */
+.cp-cursor__burst {
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#ffc94d 0 10deg, transparent 10deg 45deg);
+  -webkit-mask: radial-gradient(circle, transparent 46%, #000 48%);
+  mask: radial-gradient(circle, transparent 46%, #000 48%);
+  opacity: 0;
+}
+
+@keyframes cp-cursor-float {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes cp-cursor-bounce {
+  50% {
+    transform: translateY(-3px) scale(1.04, 0.97);
+  }
+}
+
+@keyframes cp-cursor-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* ---- Industry packs: one shape shows at a time, popping in on change ---- */
+.cp-pack {
+  animation: cp-pack-pop 0.3s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+.cp-pack:not(.cp-pack--box),
+.cp-cursor:not([data-pack="box"]) .cp-pack--box {
+  display: none;
+}
+
+.cp-cursor[data-pack="oil"] .cp-pack--oil,
+.cp-cursor[data-pack="pharma"] .cp-pack--pharma,
+.cp-cursor[data-pack="paint"] .cp-pack--paint,
+.cp-cursor[data-pack="pouch"] .cp-pack--pouch,
+.cp-cursor[data-pack="jar"] .cp-pack--jar,
+.cp-cursor[data-pack="crate"] .cp-pack--crate {
+  display: block;
+}
+
+@keyframes cp-pack-pop {
+  from {
+    transform: scale(0.4) rotate(-20deg);
+  }
+}
+/* ---- Lids: every pack opens over buttons ---- */
+.cp-lid {
+  transform-box: fill-box;
+  transform-origin: 80% 100%;
+  transition: transform 0.35s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+.cp-cursor:is([data-state="button"], [data-state="quote"], [data-state="download"]) .cp-lid {
+  transform: translate(3px, -7px) rotate(16deg);
+}
+
+/* ---- Action badge ---- */
+.cp-cursor__badge {
+  right: -10px;
+  bottom: -6px;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+  transform: scale(0.4);
+  transition: opacity 0.18s ease, transform 0.3s cubic-bezier(0.34, 1.6, 0.64, 1);
+}
+
+.cp-badge__disc {
+  fill: #022b55;
+  stroke: #fff;
+  stroke-width: 1.5;
+}
+
+.cp-badge__symbol {
+  display: none;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cp-cursor:is([data-state="image"], [data-state="download"], [data-state="call"], [data-state="email"], [data-state="chat"], [data-state="play"], [data-state="quote"], [data-state="external"], [data-state="busy"]) .cp-cursor__badge {
+  opacity: 1;
+  transform: none;
+}
+
+.cp-cursor[data-state="image"] .cp-badge__symbol--image,
+.cp-cursor[data-state="download"] .cp-badge__symbol--download,
+.cp-cursor[data-state="call"] .cp-badge__symbol--call,
+.cp-cursor[data-state="email"] .cp-badge__symbol--email,
+.cp-cursor[data-state="chat"] .cp-badge__symbol--chat,
+.cp-cursor[data-state="play"] .cp-badge__symbol--play,
+.cp-cursor[data-state="quote"] .cp-badge__symbol--quote,
+.cp-cursor[data-state="external"] .cp-badge__symbol--external,
+.cp-cursor[data-state="busy"] .cp-badge__symbol--busy {
+  display: inline;
+}
+
+.cp-cursor[data-state="chat"] .cp-badge__disc { fill: #1faa53; }
+.cp-cursor[data-state="play"] .cp-badge__disc { fill: #d92d20; }
+.cp-cursor[data-state="quote"] .cp-badge__disc { fill: #c9721f; }
+
+/* ---- Movement for each action ---- */
+.cp-cursor[data-state="quote"] .cp-cursor__scale { transform: scale(1.3); }
+.cp-cursor[data-state="download"] .cp-cursor__scale { transform: scale(1.15); }
+.cp-cursor:is([data-state="call"], [data-state="chat"], [data-state="play"]) .cp-cursor__scale { transform: scale(1.15); }
+.cp-cursor[data-state="email"] .cp-cursor__scale { transform: scale(1.1) rotate(-12deg); }
+.cp-cursor[data-state="external"] .cp-cursor__scale { transform: scale(1.1) rotate(16deg); }
+
+.cp-cursor[data-state="quote"] .cp-cursor__idle { animation: cp-cursor-bounce 0.8s ease-in-out infinite; }
+.cp-cursor[data-state="download"] .cp-cursor__idle { animation: cp-cursor-drop 0.9s ease-in-out infinite; }
+.cp-cursor[data-state="call"] .cp-cursor__idle { animation: cp-cursor-ringing 1s ease-in-out infinite; }
+.cp-cursor[data-state="chat"] .cp-cursor__idle { animation: cp-cursor-float 1s ease-in-out infinite; }
+.cp-cursor[data-state="play"] .cp-cursor__idle { animation: cp-cursor-pulse 1s ease-in-out infinite; }
+.cp-cursor[data-state="busy"] .cp-cursor__badge { animation: cp-cursor-spin 0.8s linear infinite; }
+
+@keyframes cp-cursor-drop {
+  50% { transform: translateY(4px); }
+}
+
+@keyframes cp-cursor-ringing {
+  0%, 50%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(-12deg); }
+  20%, 40% { transform: rotate(12deg); }
+}
+
+@keyframes cp-cursor-pulse {
+  50% { transform: scale(1.12); }
+}
+
+@keyframes cp-cursor-spin {
+  to { transform: rotate(360deg); }
+}

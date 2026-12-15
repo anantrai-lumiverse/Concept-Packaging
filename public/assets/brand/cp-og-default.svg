@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Concept Packaging International Pvt. Ltd. — Industrial Packaging Automation">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#022B55"/>
+      <stop offset="100%" stop-color="#003E7B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="72" y="72" width="1056" height="486" rx="4" fill="none" stroke="#3B5F8F" stroke-width="2"/>
+  <rect x="112" y="136" width="64" height="6" fill="#7DB2F0"/>
+  <text x="112" y="196" fill="#C3D2E4" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="4">PROVISIONAL OG ARTWORK · PACKAGING AUTOMATION</text>
+  <text x="112" y="290" fill="#FFFFFF" font-family="Lato, Arial, sans-serif" font-size="60" font-weight="900">Concept Packaging</text>
+  <text x="112" y="356" fill="#FFFFFF" font-family="Lato, Arial, sans-serif" font-size="44" font-weight="700">International Pvt. Ltd.</text>
+  <text x="112" y="438" fill="#DCE5EF" font-family="Arial, Helvetica, sans-serif" font-size="26">End-of-line packaging machines and integrated automation lines.</text>
+  <text x="112" y="514" fill="#93A9C4" font-family="Arial, Helvetica, sans-serif" font-size="20">Mumbai, India · conceptpackagingindia.com</text>
+</svg>

@@ -1,0 +1,4 @@
+# STAGING ROBOTS.TXT — Blocks all search crawlers until production go-live.
+# On production cutover, replace with robots.production.txt.
+User-agent: *
+Disallow: /
