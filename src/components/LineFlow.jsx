@@ -19,7 +19,7 @@ const STEP_MACHINE = {
   Carton: 'pharmaceutical-machines',
   Strap: 'strapping-machines',
   'Stretch wrap': 'stretch-wrappers',
-  Load: 'truck-loading',
+  Load: 'telescopic-conveyors',
 };
 
 /** The line sequence as numbered machine cards, in order, across the full width. */

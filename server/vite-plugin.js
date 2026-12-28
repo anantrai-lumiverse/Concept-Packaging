@@ -8,7 +8,6 @@ function isEnquiryRequest(req) {
     return false;
   }
 }
-
 function middleware(req, res, next) {
   if (!isEnquiryRequest(req)) return next();
   return handleNodeEnquiryRequest(req, res);

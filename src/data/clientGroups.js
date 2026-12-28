@@ -7,9 +7,9 @@ const GROUPS = {
   'food-beverage': [
     'britannia', 'nestl', 'parle', 'cadbury', 'pepsi', 'coca-cola', 'bisleri', 'parle-agro', 'frito-lay', 'haldiram-s',
     'kellogg-s', 'heinz', 'mtr', 'amul', 'mother-dairy', 'gokul', 'warana', 'perfetti-van-melle', 'ferrero', 'inbisco',
-    'priyagold', 'dukes', 'bisk-farm', 'balaji-wafers', 'top-ramen', 'everest', 'badshah', 'united-spirits',
-    'seagram-india', 'sabmiller-india', 'carlsberg', 'fosters',
+    'priyagold', 'dukes', 'bisk-farm', 'balaji-wafers', 'top-ramen', 'everest', 'badshah',
   ],
+  'breweries-distilleries': ['united-spirits', 'seagram-india', 'sabmiller-india', 'carlsberg', 'fosters'],
   pharmaceuticals: ['sun-pharma', 'zydus-cadila', 'wockhardt', 'baxter'],
   'edible-oil-liquids': ['adani-wilmar', 'cargill', 'ruchi', 'castrol', 'gulf-oil', 'ibp'],
   'paints-chemicals': ['ici-paints', 'akzonobel', 'pidilite', 'upl'],

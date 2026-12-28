@@ -76,7 +76,7 @@ export default function IndustrySwap() {
           <span className="cp-eyebrow cp-eyebrow--on-dark">Industries We Serve</span>
           <h2 id="home-ind-h">Built for what you make.</h2>
           <p className="cp-lede cp-lede--on-dark">
-            Every product packs differently. We configure each line around your product, pack format and plant, from a single sealer to a complete end-of-line system.
+            Every product packs differently. We configure each line around your product, pack format and plant, from a single sealer to a complete end of line system.
           </p>
         </div>
 

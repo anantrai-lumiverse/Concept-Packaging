@@ -4,8 +4,7 @@ import clientsData from '../data/clients.json';
 
 export default function BrandsWall() {
   const items = clientsData.items || [];
-  const total = items.length;
-  const half = Math.ceil(total / 2);
+  const half = Math.ceil(items.length / 2);
   const row1 = items.slice(0, half);
   const row2 = items.slice(half);
   const trackWrapRef = useRef(null);
@@ -48,11 +47,11 @@ export default function BrandsWall() {
               Brands that trust us
             </h2>
             <p className="cp-card__desc">
-              From food and FMCG to pharma, paints and engineering, {total} leading manufacturers run Concept Packaging machines on their production lines.
+              From food and FMCG to pharma, paints and engineering, over 100 manufacturers run Concept Packaging machines on their production lines.
             </p>
             <div>
               <Link className="cp-link-arrow" to="/customers/">
-                View all {total} clients &rarr;
+                View all 100+ clients &rarr;
               </Link>
             </div>
           </div>
@@ -68,8 +67,8 @@ export default function BrandsWall() {
                       <img
                         src={cl.logo_path.replace(/^\.\//, '/')}
                         alt={idx < row1.length ? cl.display_name : ''}
-                        width={130}
-                        height={76}
+                        width={240}
+                        height={124}
                       />
                     </div>
                   ))}
@@ -81,8 +80,8 @@ export default function BrandsWall() {
                       <img
                         src={cl.logo_path.replace(/^\.\//, '/')}
                         alt={idx < row2.length ? cl.display_name : ''}
-                        width={130}
-                        height={76}
+                        width={240}
+                        height={124}
                       />
                     </div>
                   ))}
@@ -110,7 +109,7 @@ export default function BrandsWall() {
                 &rsaquo;
               </button>
               <span className="cp-hint cp-tabular">
-                {total} trusted manufacturers across India
+                100+ trusted manufacturers across India
               </span>
             </div>
           </div>

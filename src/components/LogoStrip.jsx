@@ -23,7 +23,7 @@ export default function LogoStrip({ industry }) {
           {Array.from({ length: repeats * 2 }, (_, run) =>
             clients.map((c) => (
               <li key={`${run}-${c.slug}`} className="cp-marquee-tile cp-logos__item" aria-hidden={run > 0 || undefined}>
-                <img src={logoSrc(c)} alt={c.display_name} width={130} height={76} />
+                <img src={logoSrc(c)} alt={c.display_name} width={240} height={124} />
               </li>
             )),
           )}

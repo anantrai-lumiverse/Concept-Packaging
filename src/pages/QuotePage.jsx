@@ -79,7 +79,7 @@ function toPayload(data, searchParams) {
 const STARTER_CHIPS = [
   '+ Bottle / Jar line',
   '+ Carton packing & sealing',
-  '+ Complete end-of-line',
+  '+ Complete end of line',
 ];
 
 export default function QuotePage() {
@@ -248,7 +248,7 @@ export default function QuotePage() {
                   color: 'var(--cp-ink)',
                 }}
               >
-                <strong>Pre-selected context:</strong>{' '}
+                <strong>Pre selected context:</strong>{' '}
                 {[qIndustry, qCategory, qProduct].filter(Boolean).join(' / ')}
               </div>
             )}

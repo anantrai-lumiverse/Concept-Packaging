@@ -23,9 +23,9 @@ export default function CompanyPage() {
           <div className="cp-hero__split">
             <div className="cp-hero__copy">
               <span className="cp-eyebrow cp-eyebrow--on-dark">About Concept Packaging</span>
-              <h1>Packaging automation lines, built by one engineering team.</h1>
+              <h1>Thirty years of packaging lines, built by one team.</h1>
               <p className="cp-lede cp-lede--on-dark">
-                Concept Packaging International Pvt. Ltd. designs, manufactures, and supports end-of-line packaging machines and integrated lines from our facility in Sion, Mumbai.
+                Concept Packaging specialises in packaging automation. We design, build and support complete packaging lines, configured to each customer&rsquo;s product and plant.
               </p>
             </div>
             <div>
@@ -33,10 +33,10 @@ export default function CompanyPage() {
             </div>
           </div>
           <div className="cp-proof-strip">
-            <div className="cp-proof-stat"><span className="cp-proof-stat__val">Sion, Mumbai</span><span className="cp-proof-stat__label">Headquarters &amp; assembly</span></div>
-            <div className="cp-proof-stat"><span className="cp-proof-stat__val">7 Stages</span><span className="cp-proof-stat__label">End-of-line functions</span></div>
-            <div className="cp-proof-stat"><span className="cp-proof-stat__val">6 Industries</span><span className="cp-proof-stat__label">Sector line solutions</span></div>
+            <div className="cp-proof-stat"><span className="cp-proof-stat__val">1996</span><span className="cp-proof-stat__label">Founded in Sion, Mumbai</span></div>
             <div className="cp-proof-stat"><span className="cp-proof-stat__val">30+ Years</span><span className="cp-proof-stat__label">In packaging automation</span></div>
+            <div className="cp-proof-stat"><span className="cp-proof-stat__val">100+</span><span className="cp-proof-stat__label">Brands on our client list</span></div>
+            <div className="cp-proof-stat"><span className="cp-proof-stat__val">14</span><span className="cp-proof-stat__label">Machine families, one supplier</span></div>
           </div>
         </div>
       </section>
@@ -45,16 +45,18 @@ export default function CompanyPage() {
         <div className="cp-container cp-grid cp-grid--2" style={{ alignItems: 'start' }}>
           <div className="cp-stack-md">
             <span className="cp-eyebrow">Our Story</span>
-            <h2 id="story-h">From individual machines to integrated lines.</h2>
-            <p>Headquartered in Sion (East), Mumbai, Concept Packaging builds automated packaging systems tailored to each manufacturer&rsquo;s product, pack format, line speed, and plant layout.</p>
-            <p>Every system starts with an application feasibility review and factory trial run before dispatch, backed by installation, commissioning, training, and spare parts support.</p>
+            <h2 id="story-h">From single machines to complete lines.</h2>
+            <p>Concept Packaging began in 1996 in Sion, Mumbai, supplying packaging machinery to Indian manufacturers. Over three decades the team has grown into a systems provider that designs and installs complete packaging lines, from carton erecting to truck loading.</p>
+            <p>Every machine is built to international norms, and every relationship starts with a feasibility study and continues for the life of the line.</p>
           </div>
           <div className="cp-stack-md">
             <h3>Key Milestones</h3>
             <ol className="cp-timeline">
-              <li className="cp-timeline__item"><strong>Founded in Sion, Mumbai</strong><span className="cp-card__desc">Over three decades of engineering and manufacturing automated packaging machinery in Mumbai.</span></li>
-              <li className="cp-timeline__item"><strong>Expansion to integrated end-of-line systems</strong><span className="cp-card__desc">Expanded from standalone machines to connected erecting, case packing, sealing, wrapping, coding, and palletizing lines.</span></li>
-              <li className="cp-timeline__item"><strong>Liquid filling &amp; pharmaceutical systems</strong><span className="cp-card__desc">Added upstream liquid filling and pharmaceutical packaging equipment alongside secondary packaging automation.</span></li>
+              <li className="cp-timeline__item"><strong>1996 &middot; Founded in Sion, Mumbai</strong><span className="cp-card__desc">Began engineering and manufacturing automated packaging machinery in Mumbai.</span></li>
+              <li className="cp-timeline__item"><strong>First complete packaging line</strong><span className="cp-card__desc">Expanded from standalone machines to connected erecting, case packing, sealing, wrapping, coding, and palletizing lines.</span></li>
+              <li className="cp-timeline__item"><strong>Liquid filling &amp; pharma machines added</strong><span className="cp-card__desc">Range extended upstream of end of line with liquid filling and pharmaceutical packaging equipment.</span></li>
+              <li className="cp-timeline__item"><strong>Projects delivered outside India</strong><span className="cp-card__desc">Export installations delivered across Nepal, Bangladesh, Africa and UAE.</span></li>
+              <li className="cp-timeline__item"><strong>Today &middot; 100+ brands, 14 machine families</strong><span className="cp-card__desc">Lines running for food, FMCG, pharma, liquids, paints and engineering.</span></li>
             </ol>
           </div>
         </div>
@@ -69,20 +71,36 @@ export default function CompanyPage() {
             <h2 id="vision-h">Quality leadership through products, projects, processes and people.</h2>
           </div>
           <div className="cp-grid cp-grid--4">
-            <article className="cp-card"><div className="cp-card__body"><span className="cp-eyebrow">01 &middot; Products</span><h3>Customer Focus</h3><p className="cp-card__desc">Configure each machine around the customer&rsquo;s actual product and pack format.</p></div></article>
-            <article className="cp-card"><div className="cp-card__body"><span className="cp-eyebrow">02 &middot; Processes</span><h3>Engineering Discipline</h3><p className="cp-card__desc">Standardised design, build, and pre-dispatch trial runs for predictable line performance.</p></div></article>
-            <article className="cp-card"><div className="cp-card__body"><span className="cp-eyebrow">03 &middot; Projects</span><h3>End-to-End Ownership</h3><p className="cp-card__desc">Single-supplier accountability from feasibility study through on-site commissioning.</p></div></article>
-            <article className="cp-card"><div className="cp-card__body"><span className="cp-eyebrow">04 &middot; People</span><h3>Lifecycle Support</h3><p className="cp-card__desc">Direct engineering, operator training, AMC, and genuine spare parts assistance.</p></div></article>
+            <article className="cp-card"><div className="cp-card__body"><span className="cp-eyebrow">01 &middot; Products</span><h3>Customer focus</h3><p className="cp-card__desc">Understand the need, then deliver a solution built for that application.</p></div></article>
+            <article className="cp-card"><div className="cp-card__body"><span className="cp-eyebrow">02 &middot; Innovation</span><h3>Product and process innovation</h3><p className="cp-card__desc">Continuous investment in research and development.</p></div></article>
+            <article className="cp-card"><div className="cp-card__body"><span className="cp-eyebrow">03 &middot; Projects</span><h3>Project ownership</h3><p className="cp-card__desc">Quality, specification, cost and schedule kept in view at every stage.</p></div></article>
+            <article className="cp-card"><div className="cp-card__body"><span className="cp-eyebrow">04 &middot; People</span><h3>Service commitment</h3><p className="cp-card__desc">A lasting working relationship through technical support.</p></div></article>
           </div>
         </div>
       </section>
 
-      <section className="cp-section" aria-labelledby="lead-h">
+      <section className="cp-section" aria-labelledby="presence-h">
         <div className="cp-container cp-stack-lg">
           <div className="cp-section-head">
-            <span className="cp-eyebrow">Engineering &amp; Delivery</span>
-            <h2 id="lead-h">Built and supported by our Mumbai engineering team.</h2>
-            <p className="cp-lede">From initial plant feasibility and CAD layout through trial runs, commissioning, and lifecycle AMC, every project is backed by our Sion engineering and service desk.</p>
+            <span className="cp-eyebrow">Global Presence</span>
+            <h2 id="presence-h">Where we work.</h2>
+            <p className="cp-lede">Designed and built in Mumbai, with lines installed and serviced across India and abroad.</p>
+          </div>
+          <div className="cp-grid cp-grid--2">
+            <article className="cp-card">
+              <div className="cp-card__body">
+                <span className="cp-eyebrow">Head Office &amp; Works</span>
+                <h3>Mumbai, India</h3>
+                <p className="cp-card__desc">306, Champaklal Industrial Estate, Next to Sion Telephone Exchange, Sion (East), Mumbai 400022, Maharashtra, India.</p>
+              </div>
+            </article>
+            <article className="cp-card">
+              <div className="cp-card__body">
+                <span className="cp-eyebrow">Export Projects</span>
+                <h3>International reach</h3>
+                <p className="cp-card__desc">Packaging lines and automation projects delivered across Nepal, Bangladesh, Africa and UAE.</p>
+              </div>
+            </article>
           </div>
           <div className="cp-btn-row">
             <Link className="cp-btn cp-btn--primary" to="/request-a-quote/?source_page=company">Talk to an engineer</Link>
@@ -102,20 +120,20 @@ export default function CompanyPage() {
           </div>
           <div className="cp-stack-md">
             <span className="cp-eyebrow">How We Work</span>
-            <h2 id="fac-h">Each order is engineered as its own project.</h2>
-            <p>Our design and project engineers evaluate pack samples, lay out line transfers and controls, and trial-run machines prior to dispatch.</p>
+            <h2 id="fac-h">Every order is customised to your requirements.</h2>
+            <p>We tailor each machine and line to the client's product, pack format and output. Our design and project engineers evaluate pack samples, lay out line transfers and controls, and trial run machines prior to dispatch.</p>
             <ul className="cp-stack-sm" style={{ paddingLeft: 20 }}>
-              <li><strong>Understand the application:</strong> Feasibility study of product, pack format, and output.</li>
-              <li><strong>Design the system:</strong> Layout, machine selection, and controls.</li>
-              <li><strong>Support for life:</strong> AMC, spare parts, and operator training.</li>
+              <li><strong>Understand the application:</strong> a feasibility study of product, pack format and output.</li>
+              <li><strong>Design the right system:</strong> layout, machine selection and controls.</li>
+              <li><strong>Support it for its whole life:</strong> service, spares and upgrades.</li>
             </ul>
           </div>
         </div>
       </section>
 
       <CtaBand
-        heading="Plan your next packaging line with our team."
-        copy="Discuss your application with our Mumbai engineering and sales team."
+        heading="Plan your next line with our team."
+        copy="Send your product, pack format and output. An engineer will get back to you."
         primaryTo="/request-a-quote/?source_page=company"
         secondaryTo="/customers/"
         secondaryLabel="See Customer Proof"

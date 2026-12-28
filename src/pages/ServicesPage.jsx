@@ -23,7 +23,7 @@ export default function ServicesPage() {
             <span className="cp-eyebrow cp-eyebrow--on-dark">Services &amp; Lifecycle Support</span>
             <h1>Support for the life of your packaging line.</h1>
             <p className="cp-lede cp-lede--on-dark">
-              Annual maintenance contracts (AMC), genuine spare parts, on-site installation and commissioning, and operator training for your plant team.
+              Annual maintenance contracts (AMC), genuine spare parts, onsite installation and commissioning, and operator training for your plant team.
             </p>
           </div>
         </div>
@@ -33,7 +33,7 @@ export default function ServicesPage() {
         <div className="cp-container cp-stack-lg">
           <div className="cp-section-head">
             <span className="cp-eyebrow">Service Programmes</span>
-            <h2 id="srv-grid-h">After-installation support</h2>
+            <h2 id="srv-grid-h">After installation support</h2>
           </div>
           <div className="cp-grid cp-grid--2">
             {catalogue.services.map((srv) => (

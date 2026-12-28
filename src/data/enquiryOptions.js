@@ -19,6 +19,7 @@ export const INDUSTRY_OPTIONS = [
   { value: 'Edible oil & liquids', label: 'Edible oil & liquids' },
   { value: 'Paints & chemicals', label: 'Paints & chemicals' },
   { value: 'Engineering & automotive', label: 'Engineering & automotive' },
+  { value: 'Breweries & distilleries', label: 'Breweries & distilleries' },
   { value: 'Other industry', label: 'Other industry' },
 ];
 
@@ -31,6 +32,8 @@ export const PRODUCT_CATEGORY_OPTIONS = [
   { value: 'Check & Code', label: 'Check & Code', hint: 'Checkweighers & coding' },
   { value: 'Liquid', label: 'Liquid', hint: 'Liquid filling systems' },
   { value: 'Pharma', label: 'Pharma', hint: 'Pharmaceutical machines' },
+  { value: 'Warehouse automation', label: 'Warehouse automation', hint: 'Automated handling & integration' },
+  { value: 'Ecommerce', label: 'Ecommerce', hint: 'Auto baggers & dispatch' },
 ];
 
 /**
@@ -43,16 +46,16 @@ export const MACHINE_GROUPS = [
     catalogueId: 'pack',
     machines: [
       { value: 'carton-erectors', label: 'Carton erectors (EC 801 N / EC 803 NF)' },
-      { value: 'case-packers', label: 'Case packers (Wrap-around, Drop type, Pick & place)' },
+      { value: 'case-packers', label: 'Case packers (Wrap around, Drop type, Pick & place)' },
       { value: 'carton-sealers', label: 'Carton sealers (Uniform & Random)' },
-      { value: 'strapping-machines', label: 'Strapping machines (Semi-auto & Fully auto)' },
+      { value: 'strapping-machines', label: 'Strapping machines (Semi auto & Fully auto)' },
     ],
   },
   {
     category: 'Wrap',
     catalogueId: 'wrap',
     machines: [
-      { value: 'shrink-wrapping', label: 'Shrink wrapping (Online, Carton, High-speed, L-sealers)' },
+      { value: 'shrink-wrapping', label: 'Shrink wrapping (Online, Carton, High speed, L sealers)' },
       { value: 'shrink-sleeve-applicators', label: 'Shrink sleeve applicators' },
       { value: 'flow-wrappers', label: 'Flow wrappers' },
       { value: 'stretch-wrappers', label: 'Stretch wrappers' },
@@ -62,8 +65,8 @@ export const MACHINE_GROUPS = [
     category: 'Palletize',
     catalogueId: 'palletize',
     machines: [
-      { value: 'palletizers', label: 'Palletizers (Gantry & Robotic)' },
-      { value: 'complete-packaging-lines', label: 'Complete packaging lines (Turnkey end-of-line)' },
+      { value: 'palletizers', label: 'Palletizers (Gantry, Robotic & Cobots)' },
+      { value: 'complete-packaging-lines', label: 'Automated packaging lines (Turnkey end of line)' },
     ],
   },
   {
@@ -72,7 +75,6 @@ export const MACHINE_GROUPS = [
     machines: [
       { value: 'conveyor-systems', label: 'Conveyor systems (9200 / 7400 SS / Aqua Proof 7000)' },
       { value: 'telescopic-conveyors', label: 'Telescopic conveyors (CIPL2 / CIPL3)' },
-      { value: 'truck-loading', label: 'Truck loading (CPIL-A series)' },
     ],
   },
   {
@@ -100,6 +102,20 @@ export const MACHINE_GROUPS = [
     catalogueId: 'pharma',
     machines: [
       { value: 'pharmaceutical-machines', label: 'Pharmaceutical machines (Blister packing, Ampoule & Cleanroom lines)' },
+    ],
+  },
+  {
+    category: 'Warehouse automation',
+    catalogueId: 'warehouse',
+    machines: [
+      { value: 'warehouse-automation', label: 'Warehouse automation (Automated handling & integration)' },
+    ],
+  },
+  {
+    category: 'Ecommerce',
+    catalogueId: 'ecommerce',
+    machines: [
+      { value: 'auto-baggers', label: 'Auto baggers (Ecommerce packing)' },
     ],
   },
 ];

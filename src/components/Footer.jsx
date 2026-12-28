@@ -49,6 +49,8 @@ export default function Footer() {
               <li><Link className="cp-footer__link" to="/products/#cat-convey">Convey</Link></li>
               <li><Link className="cp-footer__link" to="/products/#cat-code">Check &amp; Code</Link></li>
               <li><Link className="cp-footer__link" to="/products/#cat-liquid">Liquid &amp; Pharma</Link></li>
+              <li><Link className="cp-footer__link" to="/products/#cat-warehouse">Warehouse automation</Link></li>
+              <li><Link className="cp-footer__link" to="/products/#cat-ecommerce">Ecommerce</Link></li>
             </ul>
           </div>
 
@@ -61,6 +63,7 @@ export default function Footer() {
               <li><Link className="cp-footer__link" to="/industries/edible-oil-liquids/">Edible oil &amp; liquids</Link></li>
               <li><Link className="cp-footer__link" to="/industries/paints-chemicals/">Paints &amp; chemicals</Link></li>
               <li><Link className="cp-footer__link" to="/industries/engineering-automotive/">Engineering &amp; automotive</Link></li>
+              <li><Link className="cp-footer__link" to="/industries/breweries-distilleries/">Breweries &amp; distilleries</Link></li>
             </ul>
           </div>
 
@@ -126,7 +129,7 @@ export default function Footer() {
         </div>
 
         <div className="cp-footer__offices">
-          <span className="cp-footer__heading">Global Offices</span>
+          <span className="cp-footer__heading">Where We Operate</span>
           <FlagStrip compact />
         </div>
 

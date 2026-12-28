@@ -64,7 +64,7 @@ export default function ProductsPage() {
             <span className="cp-eyebrow cp-eyebrow--on-dark">Products Catalogue</span>
             <h1>Every machine on the packaging line.</h1>
             <p className="cp-lede cp-lede--on-dark">
-              Organised by packaging-line function—from carton erecting and case packing to palletizing, conveying, liquid filling and pharma lines.
+              14 machine families, from carton erecting to truck loading. Buy one machine or a complete line, configured to your product, pack format and output.
             </p>
             <div className="cp-btn-row" style={{ marginTop: 8 }}>
               <Link className="cp-btn cp-btn--light" to="/request-a-quote/?source_page=products-hero">
@@ -130,7 +130,14 @@ export default function ProductsPage() {
                         alt={`${prod.name} packaging machine by Concept Packaging`}
                       />
                       <div className="cp-card__body">
-                        <span className="cp-eyebrow">{cat.name}</span>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                          <span className="cp-eyebrow">{cat.name}</span>
+                          {prod.mostSelling && (
+                            <span className="cp-badge cp-badge--verified" aria-label="Most selling product">
+                              &#9733; Most selling
+                            </span>
+                          )}
+                        </div>
                         <h3>{prod.name}</h3>
                         <p className="cp-card__desc">{prod.summary}</p>
                         <ul className="cp-tag-list" aria-label="Available models">
@@ -157,8 +164,8 @@ export default function ProductsPage() {
       </section>
 
       <CtaBand
-        heading="Need a complete packaging line?"
-        copy="Send your product, pack format, and target output. We configure standalone machines or integrated lines."
+        heading="Need a complete line?"
+        copy="Send your product, pack format and output. We scope the line from feasibility study to installation."
         primaryTo="/request-a-quote/?category=line&source_page=products"
         secondaryTo="/industries/"
         secondaryLabel="Browse by Industry"

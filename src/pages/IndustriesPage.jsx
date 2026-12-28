@@ -21,9 +21,9 @@ export default function IndustriesPage() {
           </nav>
           <div className="cp-section-head">
             <span className="cp-eyebrow cp-eyebrow--on-dark">Industries We Serve</span>
-            <h1>Packaging lines configured around your industry.</h1>
+            <h1>Packaging lines for what you make.</h1>
             <p className="cp-lede cp-lede--on-dark">
-              Explore all six core industry groups below or use the interactive selector to compare indicative line sequences.
+              Choose your industry to see the line we typically build, the machines in it and the brands we already run lines for.
             </p>
           </div>
         </div>
@@ -32,7 +32,7 @@ export default function IndustriesPage() {
       <section className="cp-section cp-section--sunken">
         <div className="cp-container cp-stack-lg">
           <div className="cp-section-head">
-            <span className="cp-eyebrow">All Six Sectors</span>
+            <span className="cp-eyebrow">All {catalogue.industries.length} Sectors</span>
             <h2>Browse dedicated industry pages</h2>
           </div>
           <div className="cp-grid cp-grid--3">

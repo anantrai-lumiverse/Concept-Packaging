@@ -46,37 +46,37 @@ export default function HomePage() {
         <span className="cp-home-hero__overlay" aria-hidden="true" />
         <div className="cp-container cp-home-hero__inner">
           <div className="cp-home-hero__content">
-            <span className="cp-eyebrow cp-eyebrow--on-dark">End-of-Line Packaging Automation</span>
-            <h1 className="cp-home-hero__title">From the first carton to the loaded truck.</h1>
+            <span className="cp-eyebrow cp-eyebrow--on-dark">End of Line Packaging Automation</span>
+            <h1 className="cp-home-hero__title">From the first carton to the final product loaded on trucks.</h1>
             <p className="cp-home-hero__lede">
-              For over three decades, we have designed, built and serviced complete packaging lines for India&rsquo;s leading food, FMCG and pharma manufacturers.
+              For 30+ years, we have designed, built and serviced complete packaging lines for India&rsquo;s leading food, FMCG and pharma manufacturers.
             </p>
             <div className="cp-btn-row">
               <a className="cp-btn cp-btn--light cp-btn--lg" href="#stations">
                 Explore the line
               </a>
-              <Link className="cp-btn cp-btn--ghost cp-btn--lg" to="/request-a-quote/?source_page=home-hero">
-                Request a quote
-              </Link>
+              <a className="cp-btn cp-btn--ghost cp-btn--lg" href="#videos">
+                Watch our videos
+              </a>
             </div>
           </div>
 
           <div className="cp-home-hero__metrics" aria-label="Scope overview">
             <div className="cp-home-hero__metric">
               <span className="cp-home-hero__metric-val"><CountUp to={30} suffix="+ years" /></span>
-              <span className="cp-home-hero__metric-lbl">In packaging automation</span>
+              <span className="cp-home-hero__metric-lbl">Building lines</span>
             </div>
             <div className="cp-home-hero__metric">
-              <span className="cp-home-hero__metric-val"><CountUp to={13} /></span>
+              <span className="cp-home-hero__metric-val"><CountUp to={14} /></span>
               <span className="cp-home-hero__metric-lbl">Machine families, one supplier</span>
             </div>
             <div className="cp-home-hero__metric">
-              <span className="cp-home-hero__metric-val"><CountUp to={62} /></span>
+              <span className="cp-home-hero__metric-val"><CountUp to={100} suffix="+" /></span>
               <span className="cp-home-hero__metric-lbl">Brands on our client list</span>
             </div>
             <div className="cp-home-hero__metric">
-              <span className="cp-home-hero__metric-val">End-to-End</span>
-              <span className="cp-home-hero__metric-lbl">Feasibility study to lifecycle AMC</span>
+              <span className="cp-home-hero__metric-val"><CountUp to={5000} suffix="+" /></span>
+              <span className="cp-home-hero__metric-lbl">Lines installed</span>
             </div>
           </div>
         </div>
@@ -117,12 +117,12 @@ export default function HomePage() {
             <li className="cp-process-step">
               <span className="cp-process-step__num">03</span>
               <h3>Build &amp; test</h3>
-              <p className="cp-card__desc">Manufactured and trial-run before dispatch.</p>
+              <p className="cp-card__desc">Manufactured and trial run before dispatch.</p>
             </li>
             <li className="cp-process-step">
               <span className="cp-process-step__num">04</span>
               <h3>Install &amp; commission</h3>
-              <p className="cp-card__desc">On-site setup, integration and operator training.</p>
+              <p className="cp-card__desc">Onsite setup, integration and operator training.</p>
             </li>
             <li className="cp-process-step">
               <span className="cp-process-step__num">05</span>
@@ -200,7 +200,7 @@ export default function HomePage() {
         <div className="cp-container cp-stack-md cp-offices__inner">
           <div className="cp-stack-sm">
             <span className="cp-eyebrow">Worldwide</span>
-            <h2 id="home-offices-h">Global offices</h2>
+            <h2 id="home-offices-h">Where we operate</h2>
           </div>
           <FlagStrip />
         </div>
@@ -261,7 +261,7 @@ export default function HomePage() {
       <CtaBand
         primaryTo="/request-a-quote/?source_page=home-cta"
         secondaryTo="/products/"
-        secondaryLabel="Explore all 13 machines"
+        secondaryLabel="Explore all 14 machines"
       />
     </>
   );

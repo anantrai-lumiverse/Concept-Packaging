@@ -86,7 +86,7 @@
   color: var(--cp-sky-muted);
 }
 
-/* 7-Station Line Flow (Mobile stacked -> Tablet 2-col -> Desktop 7-station grid) */
+/* 9-Station Line Flow (Mobile stacked -> Small 2-col -> Tablet/Desktop 3x3 grid) */
 .cp-stations {
   list-style: none;
   margin: 0;
@@ -105,13 +105,7 @@
 @media (min-width: 768px) {
   .cp-stations {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1120px) {
-  .cp-stations {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 10px;
+    gap: 12px;
   }
 }
 
@@ -651,27 +645,6 @@
   display: none;
 }
 
-@media (min-width: 1120px) {
-  .cp-station-track {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    align-items: center;
-    position: relative;
-    height: 28px;
-    margin-bottom: 4px;
-  }
-
-  .cp-station-track::before {
-    content: "";
-    position: absolute;
-    left: 14px;
-    right: 14px;
-    top: 13px;
-    height: 2px;
-    background: repeating-linear-gradient(90deg, var(--cp-blue) 0 14px, transparent 14px 22px);
-  }
-}
-
 .cp-station-node {
   position: relative;
   width: 14px;
@@ -684,11 +657,51 @@
 }
 
 .cp-station-card--v2 {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   background: var(--cp-white);
   border: 1px solid var(--cp-border);
   border-radius: var(--cp-radius-sm);
   padding: var(--cp-space-4);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cp-station-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cp-station-card__thumb {
+  width: 96px;
+  flex-shrink: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--cp-radius-sm);
+  overflow: hidden;
+  background: var(--cp-navy);
+}
+
+.cp-station-card__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 479px) {
+  .cp-station-card__thumb {
+    width: 84px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cp-station-card__thumb {
+    width: 108px;
+  }
 }
 
 .cp-station-card--v2:hover,
@@ -844,8 +857,15 @@
 
 @media (min-width: 900px) {
   .cp-ind-strip {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 12px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cp-ind-strip {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px;
   }
 }
 
@@ -1830,10 +1850,10 @@ html.cp-cursor-on .cp-video-modal__close { cursor: pointer !important; }
 .cp-client-group__head { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .cp-client-group__head h2 { margin: 0; font-size: 1.5rem; }
 .cp-client-group__head p { margin: 0; }
-.cp-client-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; align-content: start; }
-.cp-client-grid li { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px 10px; background: #fff; border: 1px solid var(--cp-border); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.cp-client-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 14px; align-content: start; }
+.cp-client-grid li { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 18px 18px 12px; background: #fff; border: 1px solid var(--cp-border); transition: transform 0.2s ease, box-shadow 0.2s ease; }
 .cp-client-grid li:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(2, 43, 85, 0.12); }
-.cp-client-grid img { width: 100%; height: 64px; object-fit: contain; }
+.cp-client-grid img { width: 100%; height: 96px; object-fit: contain; }
 .cp-client-grid span { font-size: 0.75rem; color: var(--cp-ink-muted); text-align: center; }
 
 /* Stacked banner buttons share one width */
@@ -2003,3 +2023,38 @@ button.cp-video-quote__play { border: 0; padding: 0; cursor: pointer; }
 .cp-contact-actions .cp-btn { width: 100%; min-height: 48px; gap: 8px; letter-spacing: 0.01em; }
 .cp-btn--whatsapp { background: #16a34a; border-color: #15803d; color: #fff; }
 .cp-btn--whatsapp:hover { background: #15803d; color: #fff; }
+
+/* Leadership: four equal placeholder cards */
+.cp-people--leaders { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+@media (min-width: 1024px) { .cp-people--leaders { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+
+/* Footer layout: brand and office rows span the width; link columns sit side by side on phone and tablet */
+@media (max-width: 1023px) {
+  .cp-footer .cp-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--cp-space-6) var(--cp-space-4); }
+  .cp-footer .cp-footer__brand,
+  .cp-footer .cp-footer__grid > .cp-footer__col:last-child,
+  .cp-footer .cp-footer__grid > .cp-footer__col:nth-child(4) { grid-column: 1 / -1; }
+  .cp-footer .cp-footer__list { gap: 0; }
+  .cp-footer .cp-footer__link { min-height: 40px; }
+  .cp-footer .cp-footer__brand { max-width: 560px; }
+}
+@media (min-width: 520px) and (max-width: 1023px) {
+  .cp-footer .cp-footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cp-footer .cp-footer__grid > .cp-footer__col:nth-child(4) { grid-column: auto; }
+  .cp-footer .cp-footer__grid > .cp-footer__col:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 4px var(--cp-space-6); align-items: start; }
+  .cp-footer .cp-footer__grid > .cp-footer__col:last-child .cp-footer__heading,
+  .cp-footer .cp-footer__grid > .cp-footer__col:last-child .cp-footer__socials { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .cp-footer .cp-footer__inner { padding-block: var(--cp-space-8) var(--cp-space-4); gap: var(--cp-space-6); }
+  .cp-footer .cp-footer__logo { width: 180px; }
+  .cp-footer .cp-footer__legal { gap: var(--cp-space-3) var(--cp-space-4); }
+}
+@media (max-width: 1023px) {
+  .cp-footer .cp-footer__map { max-width: 560px; }
+  .cp-footer .cp-footer__map-frame { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 639px) {
+  .cp-footer .cp-footer__map-frame { aspect-ratio: 16 / 9; }
+}

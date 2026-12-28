@@ -76,7 +76,7 @@ export default function ServiceDetailPage() {
 
       <CtaBand
         heading={`Request ${srv.name}`}
-        copy="Submit a service enquiry separated from new-equipment quotes with your machine and plant details."
+        copy="Submit a service enquiry separated from new equipment quotes with your machine and plant details."
         primaryTo={`/request-a-quote/?type=service&service=${srv.slug}&source_page=service:${srv.slug}`}
         primaryLabel="Request Service Support"
         secondaryTo="/services/"

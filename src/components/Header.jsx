@@ -103,7 +103,9 @@ export default function Header() {
     {
       title: 'Liquid & Pharma',
       id: 'liquid',
-      links: catalogue.products.filter((p) => p.category === 'liquid' || p.category === 'pharma'),
+      links: catalogue.products.filter(
+        (p) => p.category === 'liquid' || p.category === 'pharma' || p.category === 'warehouse' || p.category === 'ecommerce'
+      ),
     },
   ];
 
@@ -167,7 +169,7 @@ export default function Header() {
       <header ref={headerRef} className="cp-header">
         <div className="cp-container cp-header__inner">
           <div className="cp-header__brand">
-            <Link className="cp-brand-link" to="/" aria-label="Concept Packaging International Pvt. Ltd. - Home">
+            <Link className="cp-brand-link" to="/" aria-label="Concept Packaging International Pvt. Ltd. Home">
               <img
                 className="cp-brand-logo"
                 src="/assets/brand/cp-logo-primary.png"
@@ -176,6 +178,14 @@ export default function Header() {
                 height={38}
               />
             </Link>
+            {SITE_CONFIG.claims.showExperienceBadge && (
+              <div className="cp-exp-badge" data-enabled="true" aria-label="30+ years of automation excellence">
+                <span className="cp-exp-badge__num">30+</span>
+                <span className="cp-exp-badge__label">
+                  Years of<br />automation<br />excellence
+                </span>
+              </div>
+            )}
           </div>
 
           <nav className="cp-nav" aria-label="Primary">
@@ -212,7 +222,7 @@ export default function Header() {
                   </div>
                   <div className="cp-mega-footer">
                     <Link className="cp-link-arrow" to="/products/">
-                      View all 13 machine families &rarr;
+                      View all 14 machine families &rarr;
                     </Link>
                   </div>
                 </div>

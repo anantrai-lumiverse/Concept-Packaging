@@ -21,10 +21,11 @@ export const MEDIA_ASSETS = {
 
   CP_INDUSTRY_FMCG_LINE_01: { file: 'cp-industry-fmcg.jpg', w: 1280, h: 960 },
   CP_INDUSTRY_FOOD_LINE_01: { file: 'cp-industry-food.jpg', w: 1280, h: 960 },
-  CP_INDUSTRY_PHARMA_LINE_01: { file: 'cp-industry-pharma.jpg', w: 1280, h: 960 },
+  CP_INDUSTRY_PHARMA_LINE_01: { file: 'cp-industry-pharma.jpg', w: 1248, h: 832 },
   CP_INDUSTRY_OIL_LINE_01: { file: 'cp-liquid-filling-line.jpg', w: 1600, h: 900 },
-  CP_INDUSTRY_PAINTS_LINE_01: { file: 'cp-industry-paints.jpg', w: 1280, h: 703 },
-  CP_INDUSTRY_ENGINEERING_LINE_01: { file: 'cp-industry-engineering.jpg', w: 1280, h: 960 },
+  CP_INDUSTRY_PAINTS_LINE_01: { file: 'cp-industry-paints.jpg', w: 1344, h: 756 },
+  CP_INDUSTRY_ENGINEERING_LINE_01: { file: 'cp-industry-engineering.jpg', w: 1344, h: 756 },
+  CP_INDUSTRY_BREWERIES_LINE_01: { file: 'cp-industry-breweries.jpg', w: 1344, h: 756 },
 
   CP_ABOUT_ASSEMBLY_01: { file: 'cp-about-assembly-floor.jpg', w: 1280, h: 960 },
   CP_ABOUT_ENGINEERING_01: { file: 'cp-about-engineering-design.jpg', w: 1280, h: 854 },

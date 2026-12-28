@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import VideoModal from './VideoModal';
 import { YT_VIDEOS } from '../data/videos';
-import clientsData from '../data/clients.json';
 import catalogue from '../data/catalogue.json';
 import { SITE_CONFIG } from '../data/siteConfig';
 
@@ -11,7 +10,7 @@ const thumb = (size) => `https://i.ytimg.com/vi/${FEATURED_VIDEO.ytId}/${size}.j
 
 export default function CustomerTrustSection() {
   const [playing, setPlaying] = useState(null);
-  const clientCount = (clientsData.items || []).length;
+  const clientCount = SITE_CONFIG.claims?.clientCountSummary || '100+';
   const industryCount = (catalogue.industries || []).length;
   const tenure = SITE_CONFIG.claims?.tenureSummary || '30+ Years';
 
@@ -32,7 +31,7 @@ export default function CustomerTrustSection() {
           <div className="cp-featured-case__media">
             <img
               src="/assets/media/cp-complete-packaging-lines.jpg"
-              alt="Automated end-of-line packaging line running corrugated cartons in an Indian manufacturing plant"
+              alt="Automated end of line packaging line running corrugated cartons in an Indian manufacturing plant"
               width={1280}
               height={960}
               loading="lazy"
@@ -40,8 +39,8 @@ export default function CustomerTrustSection() {
             />
           </div>
           <div className="cp-featured-case__body">
-            <span className="cp-eyebrow">Turnkey End-of-Line Integration</span>
-            <h3 style={{ margin: 0, fontSize: 26 }}>Single-supplier accountability from carton erection to palletizing.</h3>
+            <span className="cp-eyebrow">Turnkey End of Line Integration</span>
+            <h3 style={{ margin: 0, fontSize: 26 }}>Single supplier accountability from carton erection to palletizing.</h3>
             <p className="cp-card__desc">
               Across food, beverage, FMCG, edible oil, pharmaceutical, paint and automotive plants, {clientCount} leading manufacturers rely on Concept Packaging for integrated lines and standalone machines.
             </p>
@@ -93,7 +92,7 @@ export default function CustomerTrustSection() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16, minWidth: 0 }}>
             <figure className="cp-quote-card">
               <blockquote style={{ margin: 0, fontSize: 19, lineHeight: 1.45, fontWeight: 500 }}>
-                Integrated carton erecting, wrap-around case packing, BOPP sealing, and thermal inkjet coding built for continuous FMCG and food production shifts.
+                Integrated carton erecting, wrap around case packing, BOPP sealing, and thermal inkjet coding built for continuous FMCG and food production shifts.
               </blockquote>
               <figcaption style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ width: 44, height: 44, background: 'var(--cp-navy)', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--cp-font-display)', fontWeight: 700, flexShrink: 0 }} aria-hidden="true">01</span>
@@ -106,7 +105,7 @@ export default function CustomerTrustSection() {
 
             <figure className="cp-quote-card">
               <blockquote style={{ margin: 0, fontSize: 19, lineHeight: 1.45, fontWeight: 500 }}>
-                Low-level gantry and robotic palletizers paired with telescopic truck loaders to streamline dispatch across edible oil, paint, and automotive plants.
+                Low level gantry and robotic palletizers paired with telescopic truck loaders to streamline dispatch across edible oil, paint, and automotive plants.
               </blockquote>
               <figcaption style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <span style={{ width: 44, height: 44, background: 'var(--cp-navy)', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--cp-font-display)', fontWeight: 700, flexShrink: 0 }} aria-hidden="true">02</span>

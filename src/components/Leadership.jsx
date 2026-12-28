@@ -1,4 +1,4 @@
-import { FOUNDERS, VICE_PRESIDENTS, MANAGEMENT } from '../data/leadership';
+import { LEADERS } from '../data/leadership';
 
 function Photo({ person }) {
   return (
@@ -51,19 +51,8 @@ export default function Leadership() {
           </p>
         </div>
 
-        <h3 className="cp-people__label">Founders</h3>
-        <div className="cp-people cp-people--founders">
-          {FOUNDERS.map((p) => <Person key={p.name} person={p} variant="founder" />)}
-        </div>
-
-        <h3 className="cp-people__label">Vice Presidents</h3>
-        <div className="cp-people cp-people--vps">
-          {VICE_PRESIDENTS.map((p) => <Person key={p.role} person={p} variant="vp" />)}
-        </div>
-
-        <h3 className="cp-people__label">Management team</h3>
-        <div className="cp-people cp-people--team">
-          {MANAGEMENT.map((p) => <Person key={p.role} person={p} variant="team" />)}
+        <div className="cp-people cp-people--leaders">
+          {LEADERS.map((p, i) => <Person key={i} person={p} variant="vp" />)}
         </div>
       </div>
     </section>

@@ -34,7 +34,7 @@ export default function CustomersPage() {
           </nav>
           <div className="cp-section-head">
             <span className="cp-eyebrow cp-eyebrow--on-dark">Customers</span>
-            <h1>{total} brands across six industries.</h1>
+            <h1>100+ brands across {catalogue.industries.length} industries.</h1>
             <p className="cp-lede cp-lede--on-dark">Choose your industry to see who we work with.</p>
           </div>
         </div>
@@ -63,7 +63,7 @@ export default function CustomersPage() {
               <ul className="cp-client-grid">
                 {clientsFor(ind.slug).map((c) => (
                   <li key={c.slug}>
-                    <img src={logoSrc(c)} alt={c.display_name} width={130} height={76} loading="lazy" />
+                    <img src={logoSrc(c)} alt={c.display_name} width={240} height={124} loading="lazy" />
                     <span>{c.display_name}</span>
                   </li>
                 ))}

@@ -13,7 +13,7 @@ function body(p) {
   const sections = p.sections.map(([h, text]) => `<h2>${esc(h)}</h2><p>${esc(text)}</p>`).join('');
   const links = p.links.length ? `<ul>${p.links.map((l) => `<li><a href="${l.href}">${esc(l.text)}</a></li>`).join('')}</ul>` : '';
   const nav = PAGES.filter((n) => n.path.split('/').length <= 3).map((n) => `<a href="${n.path}">${esc(n.name)}</a>`).join(' · ');
-  return `<div class="cp-container"><main><h1>${esc(p.heading || p.name)}</h1><p>${esc(p.description)}</p>${sections}${links}</main><nav>${nav}</nav></div>`;
+  return `<div class="cp-seo-static"><main><h1>${esc(p.heading || p.name)}</h1><p>${esc(p.description)}</p>${sections}${links}</main><nav>${nav}</nav></div>`;
 }
 
 function render(template, p) {

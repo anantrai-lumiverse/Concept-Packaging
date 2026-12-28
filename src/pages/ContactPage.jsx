@@ -70,8 +70,22 @@ export default function ContactPage() {
                 <span className="cp-eyebrow">Direct Desk &amp; WhatsApp</span>
                 <h3>Online Enquiry &amp; Email</h3>
                 <p className="cp-card__desc">
-                  Email <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a> or message us on WhatsApp ({SITE_CONFIG.integrations.whatsapp.displayNumber}).
+                  Email <a href={`mailto:${SITE_CONFIG.contact.email}`}>{SITE_CONFIG.contact.email}</a>
+                  {SITE_CONFIG.contact.secondaryEmail && (
+                    <>
+                      {' '}or <a href={`mailto:${SITE_CONFIG.contact.secondaryEmail}`}>{SITE_CONFIG.contact.secondaryEmail}</a>
+                    </>
+                  )}
+                  , or message us on WhatsApp ({SITE_CONFIG.integrations.whatsapp.displayNumber}).
                 </p>
+                {SITE_CONFIG.contact.directContact && (
+                  <p className="cp-hint" style={{ margin: 0 }}>
+                    Direct contact: <strong>{SITE_CONFIG.contact.directContact.name}</strong> ({' '}
+                    <a className="cp-tabular" href={SITE_CONFIG.contact.directContact.href}>
+                      {SITE_CONFIG.contact.directContact.phone}
+                    </a>)
+                  </p>
+                )}
                 <div className="cp-card__actions cp-contact-actions">
                   <Link className="cp-btn cp-btn--primary" to="/request-a-quote/?source_page=contact">
                     Request a Quote

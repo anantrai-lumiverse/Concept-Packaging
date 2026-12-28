@@ -781,19 +781,29 @@
 }
 
 .cp-marquee-tile {
-  width: 164px;
-  height: 76px;
+  width: 200px;
+  height: 108px;
   flex: 0 0 auto;
   background: #FFFFFF;
   border: 1px solid var(--cp-border);
-  padding: 12px 14px;
+  padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 0;
 }
 
+@media (min-width: 768px) {
+  .cp-marquee-tile {
+    width: 260px;
+    height: 136px;
+    padding: 18px 24px;
+  }
+}
+
 .cp-marquee-tile img {
+  width: 100%;
+  height: 100%;
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
@@ -965,6 +975,7 @@
 }
 
 .cp-card__media,
+.cp-station-card__thumb,
 .cp-upstream-tile__thumb,
 .cp-video-quote__media,
 .cp-srv-overlay-card {
@@ -972,6 +983,7 @@
 }
 
 .cp-card__media img,
+.cp-station-card__thumb img,
 .cp-upstream-tile__thumb img,
 .cp-srv-overlay-card__img,
 .cp-video-quote__media img {
@@ -979,6 +991,7 @@
 }
 
 .cp-card:hover .cp-card__media img,
+.cp-station-card:hover .cp-station-card__thumb img,
 .cp-upstream-tile:hover .cp-upstream-tile__thumb img,
 .cp-srv-overlay-card:hover .cp-srv-overlay-card__img,
 .cp-video-quote:hover .cp-video-quote__media img {
@@ -1002,6 +1015,7 @@
   .cp-station-card,
   .cp-marquee-tile,
   .cp-card__media img,
+  .cp-station-card__thumb img,
   .cp-upstream-tile__thumb img,
   .cp-srv-overlay-card__img,
   .cp-video-quote__media img,

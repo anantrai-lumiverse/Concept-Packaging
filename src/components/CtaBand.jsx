@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 
 export default function CtaBand({
   heading = 'Plan your next line with our team.',
-  copy = 'Share your product, pack format, and target speed. Our Mumbai engineering team scopes standalone machines and integrated end-of-line automation.',
+  copy = 'Share your product, pack format, and target speed. Our Mumbai engineering team scopes standalone machines and integrated end of line automation.',
   primaryTo = '/request-a-quote/?source_page=cta',
   primaryLabel = 'Request a quote',
   secondaryTo = '/contact/',

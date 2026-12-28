@@ -24,7 +24,7 @@ const SERVICE_LINKS = catalogue.services.map((s) => link(`/services/${s.slug}/`,
 
 export const PAGES = [
   page('/', 'Home', `Packaging Automation & Complete Packaging Lines | ${BRAND}`,
-    'Packaging machines and complete end-of-line automation for FMCG, food, pharma, liquids, paints and engineering manufacturers. Engineered in Mumbai.',
+    'Packaging machines and complete end of line automation for FMCG, food, pharma, liquids, paints and engineering manufacturers. Engineered in Mumbai.',
     { heading: 'Packaging automation and complete packaging lines', links: [...PRODUCT_LINKS, ...INDUSTRY_LINKS, ...SERVICE_LINKS] }),
   page('/company/', 'Company', `About ${BRAND} | Packaging Automation Engineering in Mumbai`,
     `${SITE_CONFIG.siteName} engineers and services packaging machines and complete packaging lines from Sion, Mumbai.`),

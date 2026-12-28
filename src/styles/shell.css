@@ -123,6 +123,12 @@
   object-fit: contain;
 }
 
+@media (min-width: 1024px) {
+  .cp-brand-logo {
+    width: 256px;
+  }
+}
+
 /* Experience badge — hidden unless SITE_CONFIG.claims.showExperienceBadge === true */
 .cp-exp-badge {
   display: none;
