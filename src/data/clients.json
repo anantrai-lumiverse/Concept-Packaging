@@ -303,7 +303,7 @@
       "slug": "priyagold",
       "display_name": "Priyagold",
       "source_file": "assets/5e21f800b4e875c23defe2f4990901b4.jpg",
-      "logo_path": "./assets/clients/priyagold.jpg",
+      "logo_path": "./assets/clients/priyagold.png",
       "logo_anchor": "CP_CUSTOMER_LOGO_PRIYAGOLD",
       "permission_recorded": false,
       "approval_status": "hold"
@@ -312,7 +312,7 @@
       "slug": "dukes",
       "display_name": "Dukes",
       "source_file": "assets/831e9df2ce365582cdd9a1544fbef0a7.jpg",
-      "logo_path": "./assets/clients/dukes.jpg",
+      "logo_path": "./assets/clients/dukes.png",
       "logo_anchor": "CP_CUSTOMER_LOGO_DUKES",
       "permission_recorded": false,
       "approval_status": "hold"
