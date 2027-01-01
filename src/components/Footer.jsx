@@ -22,13 +22,18 @@ export default function Footer() {
               Complete packaging lines and automation, engineered around your product, pack format, and plant output.
             </p>
             <div className="cp-footer__map">
-              <iframe
-                className="cp-footer__map-frame"
-                src={`https://maps.google.com/maps?q=${mapQuery}&z=15&output=embed`}
-                title="Map showing the Concept Packaging office in Sion, Mumbai"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
+              <div className="cp-footer__map-frame">
+                <iframe
+                  src={`https://maps.google.com/maps?q=${mapQuery}&hl=en&z=15&output=embed`}
+                  title="Map showing the Concept Packaging office in Mumbai"
+                  width="100%"
+                  height="100%"
+                  style={{ border: 0 }}
+                  loading="eager"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              </div>
               <a
                 className="cp-footer__link"
                 href={`https://maps.google.com/?q=${mapQuery}`}
@@ -86,6 +91,10 @@ export default function Footer() {
             <span className="cp-footer__heading">Mumbai Office</span>
             <span className="cp-footer__text" style={{ fontSize: 14, lineHeight: 1.55 }}>
               {SITE_CONFIG.contact.addressLine}
+            </span>
+            <span className="cp-footer__heading" style={{ marginTop: 10 }}>Factory Address</span>
+            <span className="cp-footer__text" style={{ fontSize: 14, lineHeight: 1.55 }}>
+              {SITE_CONFIG.contact.factoryAddressLine}
             </span>
             {SITE_CONFIG.contact.phones.map((ph) => (
               <a key={ph.href} className="cp-footer__link cp-tabular" href={ph.href}>

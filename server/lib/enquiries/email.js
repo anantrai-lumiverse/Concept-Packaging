@@ -65,6 +65,7 @@ function salesHtml(record) {
         ${row('Full name', record.fullName)}
         ${row('Company', record.company)}
         ${row('Work email', record.workEmail)}
+        ${row('Forwarded copy (CC)', record.ccEmails?.length ? record.ccEmails.join(', ') : '')}
         ${row('Phone / WhatsApp', record.phone)}
         ${row('Industry', record.industry)}
         ${row('Product category', record.productCategory)}
@@ -122,6 +123,7 @@ function acknowledgementHtml(record) {
       <p style="margin:0 0 12px">Our Mumbai application team will review the product, pack format and target output you shared and recommend the right machine or complete line.</p>
       <p style="margin:0 0 12px">If you would like to add drawings, pack samples or line details, simply reply to this email or call our office on <a href="tel:+912224037530" style="color:#003e7b;font-weight:700">+91 22 2403 7530</a>.</p>
       ${brochureBlock}
+      ${record.ccEmails?.length ? `<p style="margin:12px 0 0;color:#58677a;font-size:12px">Copy forwarded to: ${escapeHtml(record.ccEmails.join(', '))}</p>` : ''}
       <p style="margin:18px 0 0;color:#58677a;font-size:12px">Concept Packaging International Pvt. Ltd.<br>306, Champaklal Industrial Estate, Sion (East), Mumbai 400022</p>
     </div>
   </div></body></html>`;
@@ -149,6 +151,7 @@ export async function sendSalesNotificationEmail(record) {
         `Name: ${record.fullName}`,
         `Company: ${record.company}`,
         `Email: ${record.workEmail}`,
+        record.ccEmails?.length ? `Forwarded copy (CC): ${record.ccEmails.join(', ')}` : '',
         `Phone: ${record.phone}`,
         `Industry: ${record.industry}`,
         `Product category: ${record.productCategory}`,
@@ -184,6 +187,7 @@ export async function sendVisitorAcknowledgement(record) {
     await transporter.sendMail({
       from: FROM,
       to: record.workEmail,
+      cc: record.ccEmails?.length ? record.ccEmails : undefined,
       replyTo: process.env.SALES_NOTIFICATION_EMAIL || FROM,
       subject: `We received your enquiry ${record.referenceId} — Concept Packaging`,
       html: acknowledgementHtml(record),
@@ -193,6 +197,7 @@ export async function sendVisitorAcknowledgement(record) {
         `We have received your packaging requirement for ${record.company}. Your reference is ${record.referenceId}.`,
         'Our Mumbai application team will review the product, pack format and target output you shared and recommend the right machine or complete line.',
         record.sendBrochure ? `Product brochures: ${BROCHURE_URL}` : '',
+        record.ccEmails?.length ? `Copy forwarded to: ${record.ccEmails.join(', ')}` : '',
         '',
         'Concept Packaging International Pvt. Ltd.',
         '306, Champaklal Industrial Estate, Sion (East), Mumbai 400022',

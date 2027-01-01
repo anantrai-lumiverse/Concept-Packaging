@@ -53,7 +53,7 @@ export default function CareersPage() {
           </div>
           <ul className="cp-career-facts">
             <li><strong>30+ years</strong><span>in packaging automation</span></li>
-            <li><strong>Sion, Mumbai</strong><span>where we engineer and service</span></li>
+            <li><strong>Mumbai</strong><span>where we engineer and service</span></li>
             <li><strong>4 teams</strong><span>from design to customer plants</span></li>
           </ul>
         </div>

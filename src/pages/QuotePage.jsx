@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Phone, MessageCircle, MapPin } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Plus, X } from 'lucide-react';
 import catalogue from '../data/catalogue.json';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { enquirySchema } from '../lib/enquiry/schema';
@@ -12,6 +12,8 @@ import { buildAttribution } from '../lib/enquiry/navigationContext';
 import { resolveCategory, resolveIndustry, resolveProduct } from '../data/enquiryOptions';
 
 const NOTES_MAX = 2000;
+const CC_MAX = 5;
+const CC_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // Contact-field rules come from the schema the server uses, so both agree.
 const quoteFormSchema = enquirySchema
@@ -46,10 +48,10 @@ const errorProps = (error, id) => ({
 
 // Server field names that differ from the form's.
 const SERVER_FIELDS = { productCategory: 'category', requirements: 'notes' };
-const FORM_FIELDS = ['fullName', 'company', 'workEmail', 'phone', 'industry', 'category', 'product', 'notes', 'acceptPrivacy'];
+const FORM_FIELDS = ['fullName', 'company', 'workEmail', 'ccEmails', 'phone', 'industry', 'category', 'product', 'notes', 'acceptPrivacy'];
 
 // The dropdowns hold ids; the sales team needs the readable names.
-function toPayload(data, searchParams) {
+function toPayload(data, searchParams, ccEmails = []) {
   const industry = catalogue.industries.find((i) => i.slug === data.industry)?.name;
   const productCategory =
     data.category === 'line'
@@ -61,6 +63,7 @@ function toPayload(data, searchParams) {
     fullName: data.fullName,
     company: data.company,
     workEmail: data.workEmail,
+    ccEmails,
     phone: data.phone,
     acceptPrivacy: data.acceptPrivacy,
     website_url: data.website_url,
@@ -68,6 +71,7 @@ function toPayload(data, searchParams) {
     productCategory,
     product,
     requirements: data.notes,
+    summary: { ccEmails },
     attribution: buildAttribution(searchParams, {
       product: resolveProduct(data.product),
       category: resolveCategory(data.category),
@@ -115,6 +119,73 @@ export default function QuotePage() {
   });
 
   const [submitError, setSubmitError] = useState('');
+  const [ccDraft, setCcDraft] = useState('');
+  const [ccEmails, setCcEmails] = useState([]);
+  const [ccError, setCcError] = useState('');
+  const ccEnterBlockRef = useRef(0);
+
+  const addCcEmail = (rawValue = ccDraft, currentList = ccEmails) => {
+    const tokens = String(rawValue ?? '')
+      .split(/[,;\s]+/)
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean);
+    if (tokens.length === 0) {
+      setCcError('');
+      return currentList;
+    }
+
+    const primary = String(watch('workEmail') || '').trim().toLowerCase();
+    const next = [...currentList];
+    for (const em of tokens) {
+      if (!CC_EMAIL_RE.test(em)) {
+        setCcError(`"${em}" is not a valid email address.`);
+        return null;
+      }
+      if (em === primary) {
+        setCcError('This email is already entered as your work email.');
+        return null;
+      }
+      if (next.includes(em)) {
+        setCcError('This email has already been added.');
+        return null;
+      }
+      if (next.length >= CC_MAX) {
+        setCcError(`You can forward a copy to up to ${CC_MAX} email addresses.`);
+        return null;
+      }
+      next.push(em);
+    }
+    setCcEmails(next);
+    setCcDraft('');
+    setCcError('');
+    return next;
+  };
+
+  const removeCcEmail = (target) => {
+    setCcEmails((prev) => prev.filter((em) => em !== target));
+    setCcError('');
+  };
+
+  const handleCcKeyDown = (e) => {
+    if (e.key === 'Enter' || e.code === 'Enter' || e.key === ',' || e.key === ';') {
+      e.preventDefault();
+      e.stopPropagation();
+      ccEnterBlockRef.current = Date.now();
+      addCcEmail();
+    }
+  };
+
+  const handleFormSubmit = (e) => {
+    if (
+      document.activeElement?.id === 'q-cc' ||
+      Date.now() - ccEnterBlockRef.current < 250
+    ) {
+      e.preventDefault();
+      if (ccDraft.trim()) addCcEmail();
+      return;
+    }
+    return handleSubmit(onSubmit)(e);
+  };
 
   const phoneField = register('phone');
 
@@ -172,13 +243,20 @@ export default function QuotePage() {
 
   const onSubmit = async (data) => {
     setSubmitError('');
+    let finalCc = ccEmails;
+    if (ccDraft.trim()) {
+      const merged = addCcEmail(ccDraft, ccEmails);
+      if (!merged) return;
+      finalCc = merged;
+    }
     try {
-      const { referenceId } = await submitEnquiry(toPayload(data, searchParams));
+      const { referenceId } = await submitEnquiry(toPayload(data, searchParams, finalCc));
       navigate(`/thank-you/?ref=${encodeURIComponent(referenceId)}`);
     } catch (error) {
       Object.entries(error.fieldErrors || {}).forEach(([key, message]) => {
         const field = SERVER_FIELDS[key] || key;
-        if (FORM_FIELDS.includes(field)) setError(field, { type: 'server', message });
+        if (field === 'ccEmails') setCcError(message);
+        else if (FORM_FIELDS.includes(field)) setError(field, { type: 'server', message });
       });
       setSubmitError(error.message || 'We could not send your enquiry. Please try again.');
     }
@@ -235,7 +313,7 @@ export default function QuotePage() {
             id="quote-form"
             className="cp-aside-panel"
             style={{ background: 'var(--cp-surface-sunken)', borderColor: 'var(--cp-border)' }}
-            onSubmit={handleSubmit(onSubmit)}
+            onSubmit={handleFormSubmit}
             noValidate
           >
             {hasContext && (
@@ -277,6 +355,63 @@ export default function QuotePage() {
                 <input id="q-phone" type="tel" className="cp-input" autoComplete="tel" inputMode="tel" maxLength={20} required {...errorProps(errors.phone, 'q-phone-error')} {...phoneField} onChange={handlePhoneChange} />
                 <FieldError id="q-phone-error" error={errors.phone} />
               </div>
+            </div>
+
+            <div className="cp-field">
+              <label className="cp-label" htmlFor="q-cc">
+                Forward a copy to <span style={{ fontWeight: 400, color: 'var(--cp-ink-muted)' }}>(Optional)</span>
+              </label>
+              <div className="cp-cc-row">
+                <input
+                  id="q-cc"
+                  type="email"
+                  className="cp-input"
+                  placeholder="colleague@company.com"
+                  maxLength={160}
+                  spellCheck={false}
+                  value={ccDraft}
+                  onChange={(e) => {
+                    setCcDraft(e.target.value);
+                    if (ccError) setCcError('');
+                  }}
+                  onKeyDown={handleCcKeyDown}
+                  disabled={ccEmails.length >= CC_MAX}
+                  aria-invalid={Boolean(ccError)}
+                  aria-describedby={ccError ? 'q-cc-error' : 'q-cc-hint'}
+                />
+                <button
+                  type="button"
+                  className="cp-btn cp-btn--secondary cp-cc-add"
+                  onClick={() => addCcEmail()}
+                  disabled={ccEmails.length >= CC_MAX || !ccDraft.trim()}
+                >
+                  <Plus size={15} aria-hidden="true" /> Add
+                </button>
+              </div>
+              {ccEmails.length > 0 && (
+                <ul className="cp-cc-chips" aria-label="Forwarding email addresses">
+                  {ccEmails.map((em) => (
+                    <li key={em} className="cp-cc-chip">
+                      <span>{em}</span>
+                      <button
+                        type="button"
+                        onClick={() => removeCcEmail(em)}
+                        aria-label={`Remove ${em}`}
+                      >
+                        <X size={13} aria-hidden="true" />
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <span id="q-cc-hint" className="cp-hint">
+                Add colleague email(s) to CC on the confirmation email (up to {CC_MAX}). Press Enter or click Add.
+              </span>
+              {ccError && (
+                <span id="q-cc-error" className="cp-hint" role="alert" style={{ color: 'var(--cp-danger)' }}>
+                  {ccError}
+                </span>
+              )}
             </div>
 
             <div className="cp-grid cp-grid--3">
@@ -393,10 +528,14 @@ export default function QuotePage() {
             style={{ background: 'var(--cp-navy)', color: '#FFFFFF', borderColor: 'var(--cp-navy)', position: 'sticky', top: 96 }}
           >
             <span className="cp-eyebrow cp-eyebrow--on-dark">Direct Engineering Desk</span>
-            <h2 style={{ color: '#FFFFFF', fontSize: 22, margin: 0 }}>Sion, Mumbai Office</h2>
+            <h2 style={{ color: '#FFFFFF', fontSize: 22, margin: 0 }}>Mumbai Office</h2>
             <p style={{ margin: 0, fontSize: 14, color: 'var(--cp-sky-muted)' }}>
               <MapPin size={15} style={{ display: 'inline', verticalAlign: 'text-bottom', marginRight: 6 }} aria-hidden="true" />
-              {SITE_CONFIG.contact.addressShort}
+              <strong style={{ color: '#FFFFFF' }}>Office:</strong> {SITE_CONFIG.contact.addressShort}
+            </p>
+            <p style={{ margin: 0, fontSize: 14, color: 'var(--cp-sky-muted)' }}>
+              <MapPin size={15} style={{ display: 'inline', verticalAlign: 'text-bottom', marginRight: 6 }} aria-hidden="true" />
+              <strong style={{ color: '#FFFFFF' }}>Factory:</strong> {SITE_CONFIG.contact.factoryAddressShort}
             </p>
             <div className="cp-stack-sm">
               {SITE_CONFIG.contact.phones.map((ph) => (

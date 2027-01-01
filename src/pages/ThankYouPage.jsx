@@ -1,10 +1,16 @@
 import { useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { SITE_CONFIG } from '../data/siteConfig';
+import { readEnquirySummary } from '../lib/enquiry/submitEnquiry';
 
 export default function ThankYouPage() {
   const [params] = useSearchParams();
   const refId = params.get('ref') || 'CP-RECEIVED';
+  const summary = readEnquirySummary();
+  const ccList =
+    summary && summary.referenceId === refId && Array.isArray(summary.ccEmails)
+      ? summary.ccEmails
+      : [];
 
   useEffect(() => {
     document.title = 'Thank You | Concept Packaging International Pvt. Ltd.';
@@ -21,6 +27,11 @@ export default function ThankYouPage() {
             <span>
               Thank you for contacting Concept Packaging International Pvt. Ltd. Your project details have been logged for our Mumbai engineering team.
             </span>
+            {ccList.length > 0 && (
+              <span style={{ display: 'block', marginTop: 6, fontSize: 13 }}>
+                A copy has also been forwarded to: <strong>{ccList.join(', ')}</strong>.
+              </span>
+            )}
           </div>
         </div>
         <div className="cp-btn-row">

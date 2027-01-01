@@ -25,11 +25,14 @@ export const SITE_CONFIG = {
     addressLine:
       '306, Champaklal Industrial Estate, Next to Sion Telephone Exchange, Sion (East), Mumbai 400022, Maharashtra, India',
     addressShort: '306, Champaklal Industrial Estate, Sion (East), Mumbai 400022',
+    factoryAddressLine:
+      'Plot No. A154, Thane - Belapur Rd, TTC Industrial Area, Kopar Khairane, Navi Mumbai, Maharashtra 400710',
+    factoryAddressShort: 'Plot No. A154, Thane - Belapur Rd, TTC Industrial Area, Kopar Khairane, Navi Mumbai 400710',
     phones: [
       { display: '+91 22 2403 7530', href: 'tel:+912224037530', verified: true },
       { display: '+91 22 2403 8558', href: 'tel:+912224038558', verified: true },
     ],
-    mapQuery: '306 Champaklal Industrial Estate Sion East Mumbai 400022',
+    mapQuery: '19.0416,72.8667',
   },
   // Footer credit. Add the website address to `url` to turn the text into a link.
   credit: {

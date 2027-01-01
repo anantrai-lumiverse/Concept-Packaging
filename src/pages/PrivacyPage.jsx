@@ -69,7 +69,8 @@ export default function PrivacyPage() {
             {SITE_CONFIG.contact.phones.map((ph) => (
               <a key={ph.href} className="cp-privacy__contact cp-tabular" href={ph.href}>{ph.display}</a>
             ))}
-            <p>{SITE_CONFIG.contact.addressLine}</p>
+            <p><strong>Office:</strong> {SITE_CONFIG.contact.addressLine}</p>
+            <p><strong>Factory:</strong> {SITE_CONFIG.contact.factoryAddressLine}</p>
             <Link className="cp-btn cp-btn--light" to="/request-a-quote/">Return to Request a Quote</Link>
           </aside>
         </div>

@@ -1,4 +1,5 @@
-import { LEADERS } from '../data/leadership';
+import { Users } from 'lucide-react';
+import { LEADERS, TEAM_PHOTO } from '../data/leadership';
 
 function Photo({ person }) {
   return (
@@ -52,8 +53,25 @@ export default function Leadership() {
         </div>
 
         <div className="cp-people cp-people--leaders">
-          {LEADERS.map((p, i) => <Person key={i} person={p} variant="vp" />)}
+          {LEADERS.map((p, i) => <Person key={i} person={p} variant="founder" />)}
         </div>
+
+        <figure className="cp-team-photo">
+          <div className="cp-team-photo__frame">
+            {TEAM_PHOTO.src ? (
+              <img src={TEAM_PHOTO.src} alt={TEAM_PHOTO.alt} loading="lazy" />
+            ) : (
+              <div className="cp-team-photo__placeholder" role="img" aria-label={TEAM_PHOTO.alt}>
+                <Users size={48} strokeWidth={1.4} aria-hidden="true" />
+                <strong>{TEAM_PHOTO.label}</strong>
+                <span>Group photo to be added</span>
+              </div>
+            )}
+          </div>
+          {TEAM_PHOTO.caption && (
+            <figcaption className="cp-team-photo__caption">{TEAM_PHOTO.caption}</figcaption>
+          )}
+        </figure>
       </div>
     </section>
   );

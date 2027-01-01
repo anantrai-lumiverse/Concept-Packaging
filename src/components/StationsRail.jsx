@@ -43,9 +43,9 @@ const STATIONS = [
     models: 'CP FAC-6020-2, High Speed L Sealer, Sleeve Wrappers (250 bpm)',
     category: 'wrap',
     to: '/products/shrink-wrapping/',
-    img: '/assets/media/cp-shrink-wrapping.jpg',
-    w: 1280,
-    h: 960,
+    img: '/assets/media/cp-flow-wrappers.jpg',
+    w: 1200,
+    h: 900,
   },
   {
     num: '05',

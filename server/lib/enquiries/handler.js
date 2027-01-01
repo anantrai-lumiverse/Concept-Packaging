@@ -127,12 +127,21 @@ export async function handleEnquiryRequest(request) {
   // The short form's WhatsApp number travels with the message, so storage and email both show it.
   const whatsapp = sanitizePlain(data.whatsapp, 20);
   const message = [whatsapp && `WhatsApp: ${whatsapp}`, data.requirements].filter(Boolean).join('\n\n');
+  const primaryEmail = sanitizePlain(data.workEmail, 160).toLowerCase();
+  const safeEmailRe = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/;
+  const ccEmails = [...new Set(
+    (Array.isArray(data.ccEmails) ? data.ccEmails : [])
+      .map((em) => sanitizePlain(em, 160).toLowerCase())
+      .filter((em) => em && em !== primaryEmail && safeEmailRe.test(em)),
+  )].slice(0, 5);
+
   const record = {
     referenceId,
     submittedAt,
     fullName: sanitizePlain(data.fullName, 100),
     company: sanitizePlain(data.company, 120) || 'Not given',
-    workEmail: sanitizePlain(data.workEmail, 160).toLowerCase(),
+    workEmail: primaryEmail,
+    ccEmails,
     phone: sanitizePlain(data.phone, 20),
     industry: sanitizePlain(data.industry, 120),
     productCategory: sanitizePlain(data.productCategory, 120),
@@ -177,6 +186,7 @@ export async function handleEnquiryRequest(request) {
     stored,
     salesNotified: Boolean(sales.ok),
     visitorAcknowledged: Boolean(ack.ok),
+    ccCount: record.ccEmails.length,
   });
 
   return json(201, {

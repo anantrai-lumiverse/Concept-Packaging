@@ -48,6 +48,18 @@ export const enquirySchema = z.object({
     .min(1, 'Please enter your work email address')
     .max(160, 'Please keep your email under 160 characters')
     .regex(EMAIL_PATTERN, 'Please enter a valid work email address'),
+  ccEmails: z
+    .array(
+      z
+        .string()
+        .trim()
+        .toLowerCase()
+        .max(160, 'Please keep each email under 160 characters')
+        .regex(EMAIL_PATTERN, 'Please enter a valid forwarding email address'),
+    )
+    .max(5, 'You can forward to up to 5 email addresses')
+    .optional()
+    .default([]),
   phone: z
     .string()
     .trim()

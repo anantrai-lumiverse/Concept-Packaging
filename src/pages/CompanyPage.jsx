@@ -4,6 +4,7 @@ import MediaImage from '../components/MediaImage';
 import CtaBand from '../components/CtaBand';
 import HeroMedia from '../components/HeroMedia';
 import Leadership from '../components/Leadership';
+import { SITE_CONFIG } from '../data/siteConfig';
 
 export default function CompanyPage() {
   useEffect(() => {
@@ -33,7 +34,7 @@ export default function CompanyPage() {
             </div>
           </div>
           <div className="cp-proof-strip">
-            <div className="cp-proof-stat"><span className="cp-proof-stat__val">1996</span><span className="cp-proof-stat__label">Founded in Sion, Mumbai</span></div>
+            <div className="cp-proof-stat"><span className="cp-proof-stat__val">1996</span><span className="cp-proof-stat__label">Founded in Mumbai</span></div>
             <div className="cp-proof-stat"><span className="cp-proof-stat__val">30+ Years</span><span className="cp-proof-stat__label">In packaging automation</span></div>
             <div className="cp-proof-stat"><span className="cp-proof-stat__val">100+</span><span className="cp-proof-stat__label">Brands on our client list</span></div>
             <div className="cp-proof-stat"><span className="cp-proof-stat__val">14</span><span className="cp-proof-stat__label">Machine families, one supplier</span></div>
@@ -43,21 +44,13 @@ export default function CompanyPage() {
 
       <section className="cp-section" aria-labelledby="story-h">
         <div className="cp-container cp-grid cp-grid--2" style={{ alignItems: 'start' }}>
-          <div className="cp-stack-md">
+          <div className="cp-stack-sm">
             <span className="cp-eyebrow">Our Story</span>
             <h2 id="story-h">From single machines to complete lines.</h2>
-            <p>Concept Packaging began in 1996 in Sion, Mumbai, supplying packaging machinery to Indian manufacturers. Over three decades the team has grown into a systems provider that designs and installs complete packaging lines, from carton erecting to truck loading.</p>
-            <p>Every machine is built to international norms, and every relationship starts with a feasibility study and continues for the life of the line.</p>
           </div>
           <div className="cp-stack-md">
-            <h3>Key Milestones</h3>
-            <ol className="cp-timeline">
-              <li className="cp-timeline__item"><strong>1996 &middot; Founded in Sion, Mumbai</strong><span className="cp-card__desc">Began engineering and manufacturing automated packaging machinery in Mumbai.</span></li>
-              <li className="cp-timeline__item"><strong>First complete packaging line</strong><span className="cp-card__desc">Expanded from standalone machines to connected erecting, case packing, sealing, wrapping, coding, and palletizing lines.</span></li>
-              <li className="cp-timeline__item"><strong>Liquid filling &amp; pharma machines added</strong><span className="cp-card__desc">Range extended upstream of end of line with liquid filling and pharmaceutical packaging equipment.</span></li>
-              <li className="cp-timeline__item"><strong>Projects delivered outside India</strong><span className="cp-card__desc">Export installations delivered across Nepal, Bangladesh, Africa and UAE.</span></li>
-              <li className="cp-timeline__item"><strong>Today &middot; 100+ brands, 14 machine families</strong><span className="cp-card__desc">Lines running for food, FMCG, pharma, liquids, paints and engineering.</span></li>
-            </ol>
+            <p>Concept Packaging began in 1996 in Mumbai, supplying packaging machinery to Indian manufacturers. Over three decades the team has grown into a systems provider that designs and installs complete packaging lines, from carton erecting to truck loading.</p>
+            <p>Every machine is built to international norms, and every relationship starts with a feasibility study and continues for the life of the line.</p>
           </div>
         </div>
       </section>
@@ -86,12 +79,19 @@ export default function CompanyPage() {
             <h2 id="presence-h">Where we work.</h2>
             <p className="cp-lede">Designed and built in Mumbai, with lines installed and serviced across India and abroad.</p>
           </div>
-          <div className="cp-grid cp-grid--2">
+          <div className="cp-grid cp-grid--3">
             <article className="cp-card">
               <div className="cp-card__body">
-                <span className="cp-eyebrow">Head Office &amp; Works</span>
+                <span className="cp-eyebrow">Head Office</span>
                 <h3>Mumbai, India</h3>
                 <p className="cp-card__desc">306, Champaklal Industrial Estate, Next to Sion Telephone Exchange, Sion (East), Mumbai 400022, Maharashtra, India.</p>
+              </div>
+            </article>
+            <article className="cp-card">
+              <div className="cp-card__body">
+                <span className="cp-eyebrow">Factory &amp; Works</span>
+                <h3>Manufacturing Unit</h3>
+                <p className="cp-card__desc">{SITE_CONFIG.contact.factoryAddressLine}.</p>
               </div>
             </article>
             <article className="cp-card">

@@ -11,7 +11,7 @@ import CustomerTrustSection from '../components/CustomerTrustSection';
 import CtaBand from '../components/CtaBand';
 import CountUp from '../components/motion/CountUp';
 import VideoModal from '../components/VideoModal';
-import FlagStrip from '../components/FlagStrip';
+import WorldwideMap from '../components/WorldwideMap';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 const HOME_VIDEOS = [
@@ -34,9 +34,8 @@ export default function HomePage() {
       <section className="cp-home-hero cp-surface-dark">
         <video
           className="cp-hero__video"
-          src="/assets/media/cp-hero-line-video.mp4"
-          poster="/assets/media/cp-liquid-filling-line.jpg"
-          preload="metadata"
+          src="/assets/media/cp-hero-gtb100a.mp4"
+          preload="auto"
           autoPlay
           muted
           loop
@@ -196,15 +195,7 @@ export default function HomePage() {
       {/* SECTION 09: Customer Proof */}
       <CustomerTrustSection />
 
-      <section className="cp-section cp-offices" aria-labelledby="home-offices-h">
-        <div className="cp-container cp-stack-md cp-offices__inner">
-          <div className="cp-stack-sm">
-            <span className="cp-eyebrow">Worldwide</span>
-            <h2 id="home-offices-h">Where we operate</h2>
-          </div>
-          <FlagStrip />
-        </div>
-      </section>
+      <WorldwideMap />
 
       {/* SECTION 10: Video Gallery */}
       <section id="videos" className="cp-section cp-surface-steel" aria-labelledby="home-videos-h">

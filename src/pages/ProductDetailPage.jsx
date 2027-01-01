@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import catalogue from '../data/catalogue.json';
 import { PRODUCT_SPECS } from '../data/productSpecs';
 import { YT_VIDEOS } from '../data/videos';
-import { getQuestionnaire } from '../data/questionnaires';
-import CtaBand from '../components/CtaBand';
+import ProductQuestionnaire from '../components/ProductQuestionnaire';
 import NotFoundPage from './NotFoundPage';
 import HeroMedia from '../components/HeroMedia';
 import VideoModal from '../components/VideoModal';
 
 export default function ProductDetailPage() {
   const { slug } = useParams();
+  const { hash } = useLocation();
   const [playing, setPlaying] = useState(null);
   const prod = catalogue.products.find((p) => p.slug === slug);
   const cat = prod ? catalogue.categories.find((c) => c.id === prod.category) : null;
@@ -21,11 +21,21 @@ export default function ProductDetailPage() {
     }
   }, [prod]);
 
+  useEffect(() => {
+    if (hash === '#questionnaire') {
+      const el = document.getElementById('questionnaire');
+      if (el) {
+        requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
+    }
+  }, [hash, slug]);
+
   if (!prod || !cat) return <NotFoundPage />;
 
   const specs = PRODUCT_SPECS[prod.slug] || [];
-  const videos = YT_VIDEOS.filter((v) => v.prod === prod.slug);
-  const questionnaire = getQuestionnaire(prod.slug);
+  const allProductVideos = YT_VIDEOS.filter((v) => v.prod === prod.slug);
+  const displayedVideos = allProductVideos.slice(0, 4);
+  const placeholderCount = Math.max(0, 4 - displayedVideos.length);
   const related = prod.related
     .map((rslug) => catalogue.products.find((p) => p.slug === rslug))
     .filter(Boolean);
@@ -63,17 +73,23 @@ export default function ProductDetailPage() {
                 ))}
               </ul>
               <div className="cp-btn-row">
-                {questionnaire && (
-                  <Link className="cp-btn cp-btn--light cp-btn--lg" to={`/products/${prod.slug}/questionnaire/`}>
-                    Questionnaire
-                  </Link>
-                )}
-                <Link
-                  className={questionnaire ? 'cp-btn cp-btn--ghost cp-btn--lg' : 'cp-btn cp-btn--light cp-btn--lg'}
-                  to={`/request-a-quote/?category=${cat.id}&product=${prod.slug}&source_page=product:${prod.slug}`}
+                <a
+                  className="cp-btn cp-btn--light cp-btn--lg"
+                  href="#questionnaire"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    const el = document.getElementById('questionnaire');
+                    if (el) {
+                      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      setTimeout(() => {
+                        const firstInput = el.querySelector('input:not([type="hidden"]):not([tabindex="-1"]), select');
+                        if (firstInput) firstInput.focus({ preventScroll: true });
+                      }, 480);
+                    }
+                  }}
                 >
-                  Request a quote for {prod.name}
-                </Link>
+                  Questionnaire
+                </a>
                 <Link className="cp-btn cp-btn--ghost cp-btn--lg" to="/services/spare-parts/">
                   Spare parts &amp; AMC
                 </Link>
@@ -93,60 +109,68 @@ export default function ProductDetailPage() {
               <span className="cp-eyebrow">Videos</span>
               <h2 id="pd-videos-h">{prod.name} in action</h2>
             </div>
-            <a
-              className="cp-btn cp-btn--secondary"
-              href="https://www.youtube.com/@conceptpackaging9462/videos"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open YouTube channel
-            </a>
+            <div className="cp-btn-row" style={{ marginTop: 0 }}>
+              <Link className="cp-btn cp-btn--primary" to="/videos/">
+                View more demos
+              </Link>
+              <a
+                className="cp-btn cp-btn--secondary"
+                href="https://www.youtube.com/@conceptpackaging9462/videos"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open YouTube channel
+              </a>
+            </div>
           </div>
-          {videos.length > 0 ? (
-            <div className="cp-grid cp-grid--3">
-              {videos.map((v) => (
-                <button
-                  key={v.ytId}
-                  type="button"
-                  className="cp-home-video"
-                  onClick={() => setPlaying(v)}
-                  aria-label={`Play video: ${v.title}`}
-                >
-                  <span className="cp-media cp-media--16x9 cp-home-video__thumb">
-                    <img
-                      className="cp-media__img"
-                      src={`https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg`}
-                      alt=""
-                      width={480}
-                      height={360}
-                      loading="lazy"
-                    />
-                    <span className="cp-home-video__play" aria-hidden="true">
+
+          <div className="cp-grid cp-grid--4">
+            {displayedVideos.map((v) => (
+              <button
+                key={v.ytId}
+                type="button"
+                className="cp-home-video"
+                onClick={() => setPlaying(v)}
+                aria-label={`Play video: ${v.title}`}
+              >
+                <span className="cp-media cp-media--16x9 cp-home-video__thumb">
+                  <img
+                    className="cp-media__img"
+                    src={`https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg`}
+                    alt=""
+                    width={480}
+                    height={360}
+                    loading="lazy"
+                  />
+                  <span className="cp-home-video__play" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </span>
+                <strong>{v.title}</strong>
+                <span className="cp-card__desc">{v.summary}</span>
+              </button>
+            ))}
+
+            {Array.from({ length: placeholderCount }, (_, idx) => {
+              const slotNum = displayedVideos.length + idx + 1;
+              return (
+                <div key={`placeholder-${slotNum}`} className="cp-home-video cp-home-video--placeholder" aria-label={`Demo video ${slotNum} coming soon`}>
+                  <span className="cp-media cp-media--16x9 cp-home-video__thumb cp-home-video__thumb--empty">
+                    <span className="cp-home-video__play cp-home-video__play--muted" aria-hidden="true">
                       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                         <path d="M8 5v14l11-7z" />
                       </svg>
                     </span>
+                    <span className="cp-home-video__badge">Demo {String(slotNum).padStart(2, '0')}</span>
                   </span>
-                  <strong>{v.title}</strong>
-                  <span className="cp-card__desc">{v.summary}</span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div className="cp-status cp-status--empty" role="status">
-              <div className="cp-status__content">
-                <span className="cp-status__title">Demonstration videos being added</span>
-                <span>
-                  Machine videos for {prod.name} are being updated. Browse related demonstrations in our video library or on YouTube.
-                </span>
-                <div style={{ marginTop: 8 }}>
-                  <Link className="cp-btn cp-btn--primary" to="/videos/">
-                    Browse all videos
-                  </Link>
+                  <strong>{prod.name} demo {slotNum}</strong>
+                  <span className="cp-card__desc">YouTube video placeholder. Coming soon.</span>
                 </div>
-              </div>
-            </div>
-          )}
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -209,14 +233,7 @@ export default function ProductDetailPage() {
 
       <VideoModal video={playing} onClose={() => setPlaying(null)} />
 
-      <CtaBand
-        heading={`Enquire about ${prod.name}`}
-        copy="Share your pack dimensions, material, and target speed so our engineering team can scope the right configuration."
-        primaryTo={`/request-a-quote/?category=${cat.id}&product=${prod.slug}&source_page=product:${prod.slug}`}
-        primaryLabel={`Enquire about ${prod.name}`}
-        secondaryTo="/products/"
-        secondaryLabel="All Products"
-      />
+      <ProductQuestionnaire prod={prod} cat={cat} />
     </>
   );
 }

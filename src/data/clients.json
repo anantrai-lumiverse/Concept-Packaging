@@ -186,7 +186,7 @@
       "slug": "warana",
       "display_name": "Warana",
       "source_file": "assets/4e700931afc5f3f5b48452ceedeb6946.jpg",
-      "logo_path": "./assets/clients/warana.jpg",
+      "logo_path": "./assets/clients/warana.png",
       "logo_anchor": "CP_CUSTOMER_LOGO_WARANA",
       "permission_recorded": false,
       "approval_status": "hold"

@@ -45,6 +45,7 @@ export default function Layout({ children }) {
   return (
     <>
       <motion.div
+        className="cp-q-no-print"
         aria-hidden="true"
         style={{
           scaleX,

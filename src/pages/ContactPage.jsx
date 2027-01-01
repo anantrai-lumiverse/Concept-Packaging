@@ -21,7 +21,7 @@ export default function ContactPage() {
             <span className="cp-eyebrow cp-eyebrow--on-dark">Contact Concept Packaging</span>
             <h1>Talk to our packaging automation team.</h1>
             <p className="cp-lede cp-lede--on-dark">
-              Reach our Sion, Mumbai office by phone or submit a detailed equipment or service enquiry.
+              Reach our Mumbai office by phone or submit a detailed equipment or service enquiry.
             </p>
           </div>
         </div>
@@ -49,8 +49,12 @@ export default function ContactPage() {
                 <span className="cp-eyebrow">Mumbai Office &amp; Facility</span>
                 <h3>Office Address</h3>
                 <address className="cp-card__desc" style={{ fontStyle: 'normal' }}>
-                  Concept Packaging International Pvt. Ltd.<br />
+                  <strong>Office:</strong> Concept Packaging International Pvt. Ltd.<br />
                   {SITE_CONFIG.contact.addressLine}
+                </address>
+                <address className="cp-card__desc" style={{ fontStyle: 'normal', marginTop: 8 }}>
+                  <strong>Factory:</strong><br />
+                  {SITE_CONFIG.contact.factoryAddressLine}
                 </address>
                 <div className="cp-card__actions">
                   <a
@@ -80,7 +84,7 @@ export default function ContactPage() {
                 </p>
                 {SITE_CONFIG.contact.directContact && (
                   <p className="cp-hint" style={{ margin: 0 }}>
-                    Direct contact: <strong>{SITE_CONFIG.contact.directContact.name}</strong> ({' '}
+                    Direct contact: <strong>{SITE_CONFIG.contact.directContact.name}</strong> (
                     <a className="cp-tabular" href={SITE_CONFIG.contact.directContact.href}>
                       {SITE_CONFIG.contact.directContact.phone}
                     </a>)

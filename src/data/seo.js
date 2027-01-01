@@ -27,7 +27,7 @@ export const PAGES = [
     'Packaging machines and complete end of line automation for FMCG, food, pharma, liquids, paints and engineering manufacturers. Engineered in Mumbai.',
     { heading: 'Packaging automation and complete packaging lines', links: [...PRODUCT_LINKS, ...INDUSTRY_LINKS, ...SERVICE_LINKS] }),
   page('/company/', 'Company', `About ${BRAND} | Packaging Automation Engineering in Mumbai`,
-    `${SITE_CONFIG.siteName} engineers and services packaging machines and complete packaging lines from Sion, Mumbai.`),
+    `${SITE_CONFIG.siteName} engineers and services packaging machines and complete packaging lines from Mumbai.`),
   page('/products/', 'Products', `Packaging Machines & Automation Systems | ${BRAND}`,
     'Carton erectors, case packers, sealers, wrappers, palletizers, conveyors, coding, liquid filling and pharma packaging machines.',
     { heading: 'Packaging machines and automation systems', links: PRODUCT_LINKS }),

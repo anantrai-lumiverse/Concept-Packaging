@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import VideoModal from './VideoModal';
 import { YT_VIDEOS } from '../data/videos';
-import catalogue from '../data/catalogue.json';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 const FEATURED_VIDEO = YT_VIDEOS.find((v) => v.ytId === 'WRVtF8rLFL4');
@@ -11,8 +10,6 @@ const thumb = (size) => `https://i.ytimg.com/vi/${FEATURED_VIDEO.ytId}/${size}.j
 export default function CustomerTrustSection() {
   const [playing, setPlaying] = useState(null);
   const clientCount = SITE_CONFIG.claims?.clientCountSummary || '100+';
-  const industryCount = (catalogue.industries || []).length;
-  const tenure = SITE_CONFIG.claims?.tenureSummary || '30+ Years';
 
   return (
     <section id="customers" className="cp-section" aria-labelledby="home-proof-h">
@@ -27,33 +24,50 @@ export default function CustomerTrustSection() {
           </Link>
         </div>
 
-        <article className="cp-featured-case">
-          <div className="cp-featured-case__media">
-            <img
-              src="/assets/media/cp-complete-packaging-lines.jpg"
-              alt="Automated end of line packaging line running corrugated cartons in an Indian manufacturing plant"
-              width={1280}
-              height={960}
-              loading="lazy"
-              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-            />
+        <article className="cp-featured-testimonial" aria-label="Featured customer testimonial">
+          <div className="cp-featured-testimonial__portrait">
+            <div className="cp-featured-testimonial__avatar" aria-label="Client photo to be added" role="img">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="8.5" r="4.5" />
+                <path d="M3 22c0-5 4-7.5 9-7.5s9 2.5 9 7.5z" />
+              </svg>
+            </div>
+            <div className="cp-featured-testimonial__portrait-meta">
+              <span className="cp-featured-testimonial__photo-note">Client portrait photo</span>
+              <strong className="cp-featured-testimonial__portrait-name">[Client Name]</strong>
+              <span className="cp-featured-testimonial__portrait-role">[Title], [Company]</span>
+            </div>
           </div>
-          <div className="cp-featured-case__body">
-            <span className="cp-eyebrow">Turnkey End of Line Integration</span>
-            <h3 style={{ margin: 0, fontSize: 26 }}>Single supplier accountability from carton erection to palletizing.</h3>
-            <p className="cp-card__desc">
-              Across food, beverage, FMCG, edible oil, pharmaceutical, paint and automotive plants, {clientCount} leading manufacturers rely on Concept Packaging for integrated lines and standalone machines.
-            </p>
+
+          <div className="cp-featured-testimonial__body">
+            <span className="cp-eyebrow">Featured Customer Story</span>
+
+            <blockquote className="cp-featured-testimonial__quote">
+              <span className="cp-featured-testimonial__mark" aria-hidden="true">&ldquo;</span>
+              <p>
+                [Quote from a long standing client: how many years they have run Concept Packaging lines, and the measurable result in output, uptime, or service response.]
+              </p>
+            </blockquote>
+
+            <div className="cp-featured-testimonial__author">
+              <div className="cp-featured-testimonial__author-info">
+                <strong>[Client Name]</strong>
+                <span className="cp-hint">[Title], [Company] &middot; [Packaging line installed]</span>
+              </div>
+              <span className="cp-featured-testimonial__badge">[X+ years running]</span>
+            </div>
+
             <ul className="cp-featured-case__stats">
               <li className="cp-featured-case__stat">
-                <strong style={{ fontSize: 20, fontFamily: 'var(--cp-font-display)' }}>{clientCount} Brands</strong>
-                <span className="cp-hint">Active across {industryCount} industry verticals</span>
+                <strong style={{ fontSize: 20, fontFamily: 'var(--cp-font-display)' }}>[X] cases/min</strong>
+                <span className="cp-hint">Rated line output achieved</span>
               </li>
               <li className="cp-featured-case__stat">
-                <strong style={{ fontSize: 20, fontFamily: 'var(--cp-font-display)' }}>{tenure.replace('years', 'Years')}</strong>
-                <span className="cp-hint">Engineered &amp; serviced from Mumbai</span>
+                <strong style={{ fontSize: 20, fontFamily: 'var(--cp-font-display)' }}>[X]% less</strong>
+                <span className="cp-hint">Manual end of line handling</span>
               </li>
             </ul>
+
             <div>
               <Link className="cp-link-arrow" to="/industries/">
                 Explore client sectors &rarr;

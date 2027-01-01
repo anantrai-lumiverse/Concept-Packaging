@@ -695,12 +695,24 @@ body.cp-drawer-open .cp-wa-float {
 }
 
 .cp-footer__map-frame {
+  position: relative;
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
+  min-height: 200px;
+  overflow: hidden;
   border: 1px solid var(--cp-navy-control-border);
   border-radius: var(--cp-radius-sm);
   background: rgba(255, 255, 255, 0.08);
+}
+
+.cp-footer__map-frame iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 @media (max-width: 639px) {

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useParams } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import Layout from './components/Layout';
 import CustomCursor from './components/CustomCursor';
@@ -8,7 +8,11 @@ import HomePage from './pages/HomePage';
 const CompanyPage = lazy(() => import('./pages/CompanyPage'));
 const ProductsPage = lazy(() => import('./pages/ProductsPage'));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage'));
-const QuestionnairePage = lazy(() => import('./pages/QuestionnairePage'));
+
+function QuestionnaireRedirect() {
+  const { slug } = useParams();
+  return <Navigate to={`/products/${slug}/#questionnaire`} replace />;
+}
 const IndustriesPage = lazy(() => import('./pages/IndustriesPage'));
 const IndustryDetailPage = lazy(() => import('./pages/IndustryDetailPage'));
 const ServicesPage = lazy(() => import('./pages/ServicesPage'));
@@ -38,8 +42,8 @@ export default function App() {
           <Route path="/products/" element={<ProductsPage />} />
           <Route path="/products/:slug" element={<ProductDetailPage />} />
           <Route path="/products/:slug/" element={<ProductDetailPage />} />
-          <Route path="/products/:slug/questionnaire" element={<QuestionnairePage />} />
-          <Route path="/products/:slug/questionnaire/" element={<QuestionnairePage />} />
+          <Route path="/products/:slug/questionnaire" element={<QuestionnaireRedirect />} />
+          <Route path="/products/:slug/questionnaire/" element={<QuestionnaireRedirect />} />
           <Route path="/industries" element={<IndustriesPage />} />
           <Route path="/industries/" element={<IndustriesPage />} />
           <Route path="/industries/:slug" element={<IndustryDetailPage />} />
