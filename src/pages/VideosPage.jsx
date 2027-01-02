@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import catalogue from '../data/catalogue.json';
 import CtaBand from '../components/CtaBand';
-import { YT_VIDEOS } from '../data/videos';
+import { YT_VIDEOS, getVideoHref, getVideoKey, getVideoThumb, isLocalVideo } from '../data/videos';
 import VideoModal from '../components/VideoModal';
 
 export default function VideosPage() {
@@ -37,6 +37,9 @@ export default function VideosPage() {
             <h1>Machines in operation.</h1>
             <p className="cp-lede cp-lede--on-dark">
               Click any machine demonstration below to play, or explore our official YouTube channel with 64 machine videos.
+            </p>
+            <p className="cp-video-note">
+              Optimized for fast loading: preview clips are H.264 compressed with fast-start streaming and lazy-loaded thumbnails—no video data downloads until you press Play.
             </p>
           </div>
         </div>
@@ -89,64 +92,74 @@ export default function VideosPage() {
             <div className="cp-grid cp-grid--3">
               {visibleVideos.map((v) => {
                 const catObj = catalogue.categories.find((c) => c.id === v.cat);
+                const ytHref = getVideoHref(v);
+                const local = isLocalVideo(v);
                 return (
-                  <article key={v.ytId} className="cp-card">
+                  <article key={getVideoKey(v)} className="cp-card">
                     <div className="cp-media cp-media--16x9" style={{ position: 'relative', background: '#011D3B' }}>
-                                              <button
-                          type="button"
-                          onClick={() => setPlaying(v)}
-                          aria-label={`Play video: ${v.title}`}
+                      <button
+                        type="button"
+                        onClick={() => setPlaying(v)}
+                        aria-label={`Play video: ${v.title}`}
+                        style={{
+                          position: 'absolute',
+                          inset: 0,
+                          width: '100%',
+                          height: '100%',
+                          padding: 0,
+                          border: 0,
+                          background: 'transparent',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <img
+                          className="cp-media__img"
+                          src={getVideoThumb(v)}
+                          alt={v.title}
+                          loading="lazy"
+                          decoding="async"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        />
+                        {local && <span className="cp-video-chip">Fast preview</span>}
+                        <span
+                          aria-hidden="true"
                           style={{
                             position: 'absolute',
-                            inset: 0,
-                            width: '100%',
-                            height: '100%',
-                            padding: 0,
-                            border: 0,
-                            background: 'transparent',
-                            cursor: 'pointer',
+                            left: '50%',
+                            top: '50%',
+                            transform: 'translate(-50%, -50%)',
+                            width: 56,
+                            height: 56,
+                            borderRadius: '50%',
+                            background: 'rgba(2, 43, 85, 0.9)',
+                            color: '#FFFFFF',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            border: '1px solid rgba(255,255,255,0.4)',
                           }}
                         >
-                          <img
-                            className="cp-media__img"
-                            src={`https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg`}
-                            alt={v.title}
-                            loading="lazy"
-                            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                          />
-                          <span
-                            aria-hidden="true"
-                            style={{
-                              position: 'absolute',
-                              left: '50%',
-                              top: '50%',
-                              transform: 'translate(-50%, -50%)',
-                              width: 56,
-                              height: 56,
-                              borderRadius: '50%',
-                              background: 'rgba(2, 43, 85, 0.9)',
-                              color: '#FFFFFF',
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              border: '1px solid rgba(255,255,255,0.4)',
-                            }}
-                          >
-                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                              <path d="M8 5v14l11-7z" />
-                            </svg>
-                          </span>
-                        </button>
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
+                        </span>
+                      </button>
                     </div>
                     <div className="cp-card__body">
                       <span className="cp-eyebrow">{catObj?.name}</span>
                       <h3>{v.title}</h3>
                       <p className="cp-card__desc">{v.summary}</p>
-                      <div className="cp-card__actions">
+                      <div className={`cp-card__actions${ytHref ? '' : ' cp-video-actions--single'}`}>
                         <Link className="cp-btn cp-btn--secondary cp-video-action" to={`/products/${v.prod}/`}>Related machine</Link>
-                        <a className="cp-btn cp-btn--secondary cp-video-action" href={`https://www.youtube.com/watch?v=${v.ytId}`} target="_blank" rel="noopener noreferrer">
-                          Watch on YouTube
-                        </a>
+                        {ytHref ? (
+                          <a className="cp-btn cp-btn--secondary cp-video-action" href={ytHref} target="_blank" rel="noopener noreferrer">
+                            Watch on YouTube
+                          </a>
+                        ) : (
+                          <button type="button" className="cp-btn cp-btn--primary cp-video-action" onClick={() => setPlaying(v)}>
+                            Play demo
+                          </button>
+                        )}
                       </div>
                     </div>
                   </article>

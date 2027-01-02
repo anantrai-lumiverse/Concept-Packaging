@@ -3,7 +3,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Phone, MessageCircle, MapPin, Plus, X } from 'lucide-react';
+import { Phone, MessageCircle, MapPin, Plus, X, RefreshCw } from 'lucide-react';
 import catalogue from '../data/catalogue.json';
 import { SITE_CONFIG } from '../data/siteConfig';
 import { enquirySchema } from '../lib/enquiry/schema';
@@ -124,6 +124,21 @@ export default function QuotePage() {
   const [ccError, setCcError] = useState('');
   const ccEnterBlockRef = useRef(0);
 
+  // Interactive math verification Captcha before sending enquiry
+  const makeChallenge = () => {
+    const a = Math.floor(Math.random() * 8) + 2;
+    const b = Math.floor(Math.random() * 8) + 1;
+    return { a, b, answer: String(a + b) };
+  };
+  const [captcha, setCaptcha] = useState(makeChallenge);
+  const [captchaInput, setCaptchaInput] = useState('');
+  const [captchaError, setCaptchaError] = useState('');
+  const refreshCaptcha = () => {
+    setCaptcha(makeChallenge());
+    setCaptchaInput('');
+    setCaptchaError('');
+  };
+
   const addCcEmail = (rawValue = ccDraft, currentList = ccEmails) => {
     const tokens = String(rawValue ?? '')
       .split(/[,;\s]+/)
@@ -243,6 +258,13 @@ export default function QuotePage() {
 
   const onSubmit = async (data) => {
     setSubmitError('');
+    if (captchaInput.trim() !== captcha.answer) {
+      setCaptchaError('Please enter the correct verification answer.');
+      setCaptcha(makeChallenge());
+      setCaptchaInput('');
+      return;
+    }
+    setCaptchaError('');
     let finalCc = ccEmails;
     if (ccDraft.trim()) {
       const merged = addCcEmail(ccDraft, ccEmails);
@@ -514,6 +536,73 @@ export default function QuotePage() {
                 </div>
               </div>
             )}
+
+            {/* Verification Captcha */}
+            <div className="cp-field" style={{ maxWidth: 360 }}>
+              <label className="cp-label" htmlFor="q-captcha">
+                Verification check <span className="cp-req">*</span>
+              </label>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                <span
+                  aria-live="polite"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    minWidth: 96,
+                    height: 44,
+                    padding: '0 14px',
+                    background: '#FFFFFF',
+                    border: '1px solid #B8C4D4',
+                    borderRadius: 4,
+                    fontFamily: 'var(--cp-font-display)',
+                    fontSize: 16,
+                    fontWeight: 800,
+                    letterSpacing: '0.06em',
+                    color: 'var(--cp-navy)',
+                    userSelect: 'none',
+                  }}
+                >
+                  {captcha.a} + {captcha.b} = ?
+                </span>
+                <input
+                  id="q-captcha"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="off"
+                  maxLength={3}
+                  className="cp-input"
+                  placeholder="Answer"
+                  value={captchaInput}
+                  onChange={(e) => {
+                    setCaptchaInput(e.target.value.replace(/\D/g, ''));
+                    if (captchaError) setCaptchaError('');
+                  }}
+                  required
+                  aria-invalid={Boolean(captchaError)}
+                  aria-describedby={captchaError ? 'q-captcha-error' : 'q-captcha-hint'}
+                  style={{ maxWidth: 110, height: 44 }}
+                />
+                <button
+                  type="button"
+                  className="cp-btn cp-btn--secondary"
+                  onClick={refreshCaptcha}
+                  aria-label="New verification question"
+                  title="New question"
+                  style={{ minHeight: 44, padding: '0 12px' }}
+                >
+                  <RefreshCw size={16} aria-hidden="true" />
+                </button>
+              </div>
+              <span id="q-captcha-hint" className="cp-hint">
+                Quick check to prevent automated spam submissions.
+              </span>
+              {captchaError && (
+                <span id="q-captcha-error" className="cp-hint" role="alert" style={{ color: 'var(--cp-danger)' }}>
+                  {captchaError}
+                </span>
+              )}
+            </div>
 
             <div>
               <button type="submit" className="cp-btn cp-btn--primary cp-btn--lg" disabled={isSubmitting}>

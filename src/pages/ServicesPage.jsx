@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import catalogue from '../data/catalogue.json';
 import MediaImage from '../components/MediaImage';
 import CtaBand from '../components/CtaBand';
+import { SITE_CONFIG } from '../data/siteConfig';
 
 export default function ServicesPage() {
   useEffect(() => {
@@ -60,8 +61,8 @@ export default function ServicesPage() {
         copy="Share your machine model, serial number if available, and plant location so our service team can route your request."
         primaryTo="/request-a-quote/?type=service&source_page=services"
         primaryLabel="Request Service Support"
-        secondaryTo="tel:+912224037530"
-        secondaryLabel="Call +91 22 2403 7530"
+        secondaryTo={SITE_CONFIG.contact.phones[0].href}
+        secondaryLabel={`Call ${SITE_CONFIG.contact.phones[0].display}`}
       />
     </>
   );

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../data/siteConfig';
 
-const EMAIL = 'shriram@conceptpackagingindia.com';
+const EMAIL = SITE_CONFIG.contact.email;
 
 const SECTIONS = [
   {

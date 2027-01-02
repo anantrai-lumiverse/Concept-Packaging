@@ -14,14 +14,8 @@ export const SITE_CONFIG = {
   },
   contact: {
     locationTagline: 'Packaging automation engineered in Mumbai, since 1996 · More than 5000+ installations',
-    email: 'shriram@conceptpackagingindia.com',
-    secondaryEmail: 'das.vellu@conceptpackagingindia.com',
-    directContact: {
-      name: 'Mr. Das Vellu',
-      phone: '+91 93243 24554',
-      href: 'tel:+919324324554',
-      email: 'das.vellu@conceptpackagingindia.com',
-    },
+    email: 'sales@conceptpackagingindia.com',
+    alertEmails: ['sales@conceptpackagingindia.com', 'shriram@conceptpackagingindia.com'],
     addressLine:
       '306, Champaklal Industrial Estate, Next to Sion Telephone Exchange, Sion (East), Mumbai 400022, Maharashtra, India',
     addressShort: '306, Champaklal Industrial Estate, Sion (East), Mumbai 400022',

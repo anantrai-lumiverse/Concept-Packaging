@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import catalogue from '../data/catalogue.json';
 import { PRODUCT_SPECS } from '../data/productSpecs';
-import { YT_VIDEOS } from '../data/videos';
+import { YT_VIDEOS, getVideoKey, getVideoThumb } from '../data/videos';
 import ProductQuestionnaire from '../components/ProductQuestionnaire';
 import NotFoundPage from './NotFoundPage';
 import HeroMedia from '../components/HeroMedia';
@@ -33,7 +33,9 @@ export default function ProductDetailPage() {
   if (!prod || !cat) return <NotFoundPage />;
 
   const specs = PRODUCT_SPECS[prod.slug] || [];
-  const allProductVideos = YT_VIDEOS.filter((v) => v.prod === prod.slug);
+  const allProductVideos = YT_VIDEOS.filter(
+    (v) => v.prod === prod.slug || v.alsoProds?.includes(prod.slug),
+  );
   const displayedVideos = allProductVideos.slice(0, 4);
   const placeholderCount = Math.max(0, 4 - displayedVideos.length);
   const related = prod.related
@@ -127,7 +129,7 @@ export default function ProductDetailPage() {
           <div className="cp-grid cp-grid--4">
             {displayedVideos.map((v) => (
               <button
-                key={v.ytId}
+                key={getVideoKey(v)}
                 type="button"
                 className="cp-home-video"
                 onClick={() => setPlaying(v)}
@@ -136,11 +138,12 @@ export default function ProductDetailPage() {
                 <span className="cp-media cp-media--16x9 cp-home-video__thumb">
                   <img
                     className="cp-media__img"
-                    src={`https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg`}
+                    src={getVideoThumb(v)}
                     alt=""
                     width={480}
                     height={360}
                     loading="lazy"
+                    decoding="async"
                   />
                   <span className="cp-home-video__play" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -191,6 +194,15 @@ export default function ProductDetailPage() {
                 <dd>{val}</dd>
               </div>
             ))}
+            {prod.slug === 'warehouse-automation' && (
+              <div className="cp-spec-row">
+                <dt>Brochure</dt>
+                <dd>
+                  Concept Packaging Warehouse Automation brochure coming soon.{' '}
+                  <Link to="/request-a-quote/?product=warehouse-automation">Request details</Link>.
+                </dd>
+              </div>
+            )}
             <div className="cp-spec-row">
               <dt>After sales support</dt>
               <dd>

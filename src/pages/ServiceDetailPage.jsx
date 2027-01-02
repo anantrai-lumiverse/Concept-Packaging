@@ -4,6 +4,7 @@ import catalogue from '../data/catalogue.json';
 import CtaBand from '../components/CtaBand';
 import NotFoundPage from './NotFoundPage';
 import HeroMedia from '../components/HeroMedia';
+import { SITE_CONFIG } from '../data/siteConfig';
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
@@ -37,8 +38,8 @@ export default function ServiceDetailPage() {
                 <Link className="cp-btn cp-btn--light cp-btn--lg" to={`/request-a-quote/?type=service&service=${srv.slug}&source_page=service:${srv.slug}`}>
                   Request Service Support
                 </Link>
-                <a className="cp-btn cp-btn--ghost cp-btn--lg" href="tel:+912224037530">
-                  Call +91 22 2403 7530
+                <a className="cp-btn cp-btn--ghost cp-btn--lg" href={SITE_CONFIG.contact.phones[0].href}>
+                  Call {SITE_CONFIG.contact.phones[0].display}
                 </a>
               </div>
             </div>

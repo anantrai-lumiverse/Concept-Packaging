@@ -12,6 +12,25 @@ html.cp-cursor-on :is(select, select *) {
   cursor: pointer !important;
 }
 
+/* Restore native pointer / hand / grab cursors over the map section */
+html.cp-cursor-on :is(#worldwide, [data-native-cursor]),
+html.cp-cursor-on :is(#worldwide, [data-native-cursor]) * {
+  cursor: auto !important;
+}
+
+html.cp-cursor-on :is(#worldwide, [data-native-cursor]) :is(button, a, [role="button"], .cp-ww__active, .cp-ww__tag, .cp-ww__country-africa),
+html.cp-cursor-on :is(#worldwide, [data-native-cursor]) :is(button, a, [role="button"], .cp-ww__active, .cp-ww__tag, .cp-ww__country-africa) * {
+  cursor: pointer !important;
+}
+
+html.cp-cursor-on #worldwide .cp-ww__canvas.is-globe {
+  cursor: grab !important;
+}
+
+html.cp-cursor-on #worldwide .cp-ww__canvas.is-globe:active {
+  cursor: grabbing !important;
+}
+
 .cp-cursor {
   position: fixed;
   inset: 0;

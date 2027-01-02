@@ -4,7 +4,7 @@ import CareerForm from '../components/CareerForm';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 // Where applications go. Change this if careers mail has its own inbox.
-const EMAIL = 'shriram@conceptpackagingindia.com';
+const EMAIL = SITE_CONFIG.contact.email;
 
 // Add real vacancies here: { title, location, type, summary }
 const OPENINGS = [];

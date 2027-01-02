@@ -6,8 +6,8 @@
  * to choose its state. Without it, the selectors below pick a sensible default.
  */
 
-// Embeds swallow mouse events and dropdowns draw their own cursor, so step aside.
-const NATIVE = 'iframe, select, textarea, [contenteditable="true"], input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"])';
+// Embeds swallow mouse events, dropdowns draw their own cursor, and the map stays crisp with the native pointer.
+const NATIVE = '#worldwide, [data-native-cursor], iframe, select, textarea, [contenteditable="true"], input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"])';
 
 // Order matters: controls come before the areas and cards that contain them.
 const DEFAULTS = [

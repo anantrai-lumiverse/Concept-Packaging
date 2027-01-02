@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle } from 'lucide-react';
 import catalogue from '../data/catalogue.json';
-import { YT_VIDEOS } from '../data/videos';
+import { YT_VIDEOS, getVideoKey, getVideoThumb } from '../data/videos';
 import { getMediaAsset } from '../data/mediaMap';
 import BrandsWall from '../components/BrandsWall';
 import StationsRail from '../components/StationsRail';
@@ -11,13 +11,18 @@ import CustomerTrustSection from '../components/CustomerTrustSection';
 import CtaBand from '../components/CtaBand';
 import CountUp from '../components/motion/CountUp';
 import VideoModal from '../components/VideoModal';
-import WorldwideMap from '../components/WorldwideMap';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 const HOME_VIDEOS = [
-  'Ue79ymopi-E', 'Iyl1zVErlAU', 'vIXF8C3CjAE', 'WRVtF8rLFL4',
-  'xYcizSrSUXg', 'arMJ7WsFbUw', 'XA1nddPkLFs', 's5ioyfUD-cE',
-].map((id) => YT_VIDEOS.find((v) => v.ytId === id));
+  'hul-case-erector-haridwar',
+  'cobot-palletizer-1',
+  'l-sealer-saffola-5l',
+  'telescopic-britannia-tirunelveli',
+  'lifter-conveyor-havells',
+  'ec703-nobel-hygiene-nashik',
+  'shrink-wrap-mother-dairy',
+  'l-sealer-amul-box',
+].map((id) => YT_VIDEOS.find((v) => v.ytId === id || v.slug === id)).filter(Boolean);
 
 const WHATSAPP_HREF = `https://wa.me/${SITE_CONFIG.integrations.whatsapp.numberE164}?text=${encodeURIComponent(SITE_CONFIG.integrations.whatsapp.prefillText)}`;
 
@@ -195,8 +200,6 @@ export default function HomePage() {
       {/* SECTION 09: Customer Proof */}
       <CustomerTrustSection />
 
-      <WorldwideMap />
-
       {/* SECTION 10: Video Gallery */}
       <section id="videos" className="cp-section cp-surface-steel" aria-labelledby="home-videos-h">
         <div className="cp-container cp-stack-lg">
@@ -218,7 +221,7 @@ export default function HomePage() {
           <div className="cp-grid cp-grid--4">
             {HOME_VIDEOS.map((v) => (
               <button
-                key={v.ytId}
+                key={getVideoKey(v)}
                 type="button"
                 className="cp-home-video"
                 onClick={() => setPlaying(v)}
@@ -227,11 +230,11 @@ export default function HomePage() {
                 <span className="cp-media cp-media--16x9 cp-home-video__thumb">
                   <img
                     className="cp-media__img"
-                    src={`https://i.ytimg.com/vi/${v.ytId}/hqdefault.jpg`}
+                    src={getVideoThumb(v)}
                     alt=""
                     width={480}
-                    height={360}
-                    loading="lazy"
+                    height={270}
+                    decoding="async"
                   />
                   <span className="cp-home-video__play" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">

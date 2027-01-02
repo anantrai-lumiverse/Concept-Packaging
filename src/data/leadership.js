@@ -8,7 +8,7 @@ export const LEADERS = [
   {
     name: 'Mr. Das Vellu',
     role: '[Title to confirm]',
-    bio: 'Email: das.vellu@conceptpackagingindia.com · Phone: +91 93243 24554',
+    bio: '',
   },
 ];
 

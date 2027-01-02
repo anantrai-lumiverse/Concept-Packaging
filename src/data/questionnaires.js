@@ -1,4 +1,5 @@
 import catalogue from './catalogue.json';
+import { SITE_CONFIG } from './siteConfig';
 
 /**
  * Schema-driven, product-specific stepped questionnaires.
@@ -15,16 +16,16 @@ import catalogue from './catalogue.json';
  */
 
 export const DEFAULT_CONTACT = {
-  company: 'Concept Packaging International Pvt. Ltd.',
+  company: SITE_CONFIG.siteName,
   address: '306, 3rd Floor, Champaklal Industrial Estate, Sion Koliwada Road, Near Sion Telephone Exchange, Sion (East), Mumbai 400022',
   footerAddress: '306, 3rd Floor, Champaklal Ind. Estate, Sion (East), Mumbai 400022',
-  factoryAddress: 'Plot No. A154, Thane - Belapur Rd, TTC Industrial Area, Kopar Khairane, Navi Mumbai, Maharashtra 400710',
-  person: 'Mr. Das Vellu',
-  phone: '+91 93243 24554',
-  landlines: '+91 22 2403 7530 / +91 22 2403 8558',
-  whatsapp: '+91 91678 92532',
-  emails: ['shriram@conceptpackagingindia.com', 'das.vellu@conceptpackagingindia.com'],
-  website: 'www.conceptpackagingindia.com',
+  factoryAddress: SITE_CONFIG.contact.factoryAddressLine,
+  person: 'Sales & Applications Desk',
+  phone: SITE_CONFIG.contact.phones[0].display,
+  landlines: SITE_CONFIG.contact.phones.map((ph) => ph.display).join(' / '),
+  whatsapp: SITE_CONFIG.integrations.whatsapp.displayNumber,
+  emails: SITE_CONFIG.contact.alertEmails,
+  website: SITE_CONFIG.canonicalBaseUrl.replace(/^https?:\/\//, 'www.'),
 };
 
 export const INDUSTRIES = [
@@ -619,7 +620,7 @@ export const QUESTIONNAIRE_SCHEMAS = {
           {
             kind: 'internal',
             title: '6. Checklist for internal use by Concept Packaging',
-            defaultSignName: 'Das Vellu',
+            defaultSignName: '',
             fields: [
               { key: 'modelSelected', label: 'Model selected to suit spec', placeholder: 'e.g. CW 600' },
               { key: 'gapGeneration', label: 'Gap generation required', placeholder: 'Yes / No / Method' },
@@ -630,7 +631,7 @@ export const QUESTIONNAIRE_SCHEMAS = {
               { key: 'feasibility', label: 'Speed & weight accuracy feasibility', placeholder: 'Confirmed / Needs trial' },
               { key: 'internalMoc', label: 'Internal MOC note', placeholder: 'SS304 / MS' },
               { key: 'internalRemarks', label: 'Internal remarks', type: 'textarea', span: 2, placeholder: 'Notes for engineering quotation' },
-              { key: 'internalSignName', label: 'Authorised signatory', placeholder: 'Das Vellu' },
+              { key: 'internalSignName', label: 'Authorised signatory', placeholder: 'Authorised signatory' },
               { key: 'internalSignDate', label: 'Review date', type: 'date' },
             ],
           },

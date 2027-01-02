@@ -1,481 +1,133 @@
-/* Clean, studio-lit "WORLDWIDE — Where we operate" map + 3D orthographic globe */
+/* Clean full-world static map for Company / About Global Presence */
 
 .cp-ww {
-  position: relative;
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: clamp(14px, 2vw, 24px);
+}
+
+.cp-ww__frame {
+  width: 100%;
   overflow: hidden;
-  padding-block: clamp(32px, 3.2vw, 48px) clamp(24px, 2.6vw, 36px);
-  padding-inline: 0;
-  background:
-    radial-gradient(ellipse 76% 68% at 50% 48%, rgba(16, 66, 122, 0.34) 0%, rgba(0, 56, 118, 0) 70%),
-    linear-gradient(180deg, #003876 0%, #03264d 48%, #051c36 100%);
-  color: #fff;
-  isolation: isolate;
-}
-
-.cp-ww__inner {
-  max-width: 1440px;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* Header */
-.cp-ww__head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 6px;
-  padding-inline: var(--cp-gutter);
-}
-
-.cp-ww__eyebrow {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #82b4ec;
-}
-
-.cp-ww__title {
-  margin: 0;
-  color: #fff;
-  font-family: var(--cp-font-display);
-  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-}
-
-/* Borderless full-bleed stage */
-.cp-ww__stage {
-  position: relative;
-  width: 100%;
-  min-height: 460px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  overflow: visible;
-}
-
-/* Ultra-minimal right-side floating icon rail (5 sleek icons only) */
-.cp-ww__rail {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px;
-  border-radius: 999px;
-  background: rgba(5, 22, 43, 0.68);
-  border: 1px solid rgba(186, 214, 247, 0.18);
-  backdrop-filter: blur(12px);
-  z-index: 6;
-}
-
-.cp-ww__rail-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.cp-ww__rail-group + .cp-ww__rail-group {
-  padding-left: 8px;
-  border-left: 1px solid rgba(186, 214, 247, 0.16);
-}
-
-.cp-ww__rail-btn {
-  appearance: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: rgba(219, 232, 246, 0.78);
-  cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
-}
-
-.cp-ww__rail-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
-}
-
-.cp-ww__rail-btn.is-active {
-  background: #16a34a;
-  color: #fff;
-}
-
-.cp-ww__rail-btn:focus-visible,
-.cp-ww__dock-item:focus-visible {
-  outline: 2px solid #4ade80;
-  outline-offset: 2px;
-}
-
-@media (min-width: 1024px) {
-  .cp-ww__rail {
-    position: absolute;
-    right: clamp(20px, 2.6vw, 36px);
-    top: 50%;
-    transform: translateY(-50%);
-    flex-direction: column;
-    border-radius: 999px;
-    padding: 6px;
-    gap: 8px;
-  }
-
-  .cp-ww__rail-group {
-    flex-direction: column;
-  }
-
-  .cp-ww__rail-group + .cp-ww__rail-group {
-    padding-left: 0;
-    border-left: 0;
-    padding-top: 8px;
-    border-top: 1px solid rgba(186, 214, 247, 0.16);
-  }
-}
-
-/* Canvas with clean 4-edge blend fade */
-.cp-ww__canvas {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1240 / 600;
-  max-height: 660px;
-  min-height: 440px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 1600px;
-  overflow: hidden;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 7%, #000 90%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 9%, #000 91%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 7%, #000 90%, transparent 100%);
-  mask-composite: intersect;
-}
-
-.cp-ww__canvas.is-globe {
-  cursor: grab;
-  touch-action: none;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 5%, #000 93%, transparent 100%);
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 5%, #000 93%, transparent 100%);
-}
-
-.cp-ww__canvas.is-globe:active {
-  cursor: grabbing;
-}
-
-.cp-ww__map-tilt {
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
 .cp-ww__svg {
   display: block;
   width: 100%;
-  height: 100%;
-  user-select: none;
+  height: auto;
 }
 
-/* Engraved, matte realistic geography */
-.cp-ww__country-base {
-  stroke: rgba(8, 22, 38, 0.62);
-  stroke-width: 0.45;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.cp-ww__country-africa {
-  stroke: rgba(217, 166, 68, 0.38);
-  stroke-width: 0.5;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  cursor: pointer;
-  transition: stroke 0.25s ease, filter 0.25s ease;
-}
-
-.cp-ww__country-africa.is-highlighted,
-.cp-ww__country-africa:hover {
-  stroke: rgba(243, 206, 118, 0.78);
-  stroke-width: 0.75;
+.cp-ww__ocean {
+  fill: #f8fafc;
+  stroke: #e2e8f0;
+  stroke-width: 0.9;
 }
 
 .cp-ww__graticule {
   fill: none;
-  stroke: rgba(186, 214, 247, 0.042);
+  stroke: #e8edf3;
   stroke-width: 0.55;
 }
 
-/* Flush unified active country terrace (zero overlapping walls over neighbor flags) */
-.cp-ww__terrace-walls {
-  transition: opacity 0.35s ease;
+.cp-ww__country-base {
+  fill: #e4eaf1;
+  stroke: #ffffff;
+  stroke-width: 0.55;
+  stroke-linejoin: round;
 }
 
-.cp-ww__terrace-walls.is-pending {
-  opacity: 0;
+.cp-ww__country-africa {
+  fill: #f1e3c4;
+  stroke: #ffffff;
+  stroke-width: 0.55;
+  stroke-linejoin: round;
 }
 
-.cp-ww__extrude {
-  cursor: pointer;
-  transition: opacity 0.28s ease, filter 0.22s ease;
-}
-
-.cp-ww__extrude:hover,
-.cp-ww__extrude.is-active {
-  filter: brightness(1.06);
-}
-
-.cp-ww__cap-rim {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.52);
+.cp-ww__country-active {
+  fill: #1d4e89;
+  stroke: #ffffff;
   stroke-width: 0.65;
   stroke-linejoin: round;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  pointer-events: none;
-  transition: stroke 0.22s ease, stroke-width 0.22s ease;
 }
 
-.cp-ww__extrude.is-active .cp-ww__cap-rim,
-.cp-ww__extrude:hover .cp-ww__cap-rim {
-  stroke: #86efac;
-  stroke-width: 1.0;
+.cp-ww__country-india {
+  fill: #012b55;
+  stroke: #ffffff;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
 }
 
-.cp-ww__extrude.is-pending {
-  opacity: 0;
+.cp-ww__dot-pin {
+  fill: #1d4e89;
+  stroke: #ffffff;
+  stroke-width: 1.6;
 }
 
-.cp-ww__extrude.is-entered {
-  animation: cpWwFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+.cp-ww__dot-pin.is-primary {
+  fill: #16a34a;
+  stroke: #ffffff;
+  stroke-width: 2;
 }
 
-@keyframes cpWwFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.cp-ww__dot-pin.is-regional {
+  fill: #b58524;
+  stroke: #ffffff;
+  stroke-width: 1.6;
 }
 
-/* Subtle aviation-grade great-circle routes */
-.cp-ww__arc-base {
-  fill: none;
-  stroke: rgba(219, 234, 254, 0.26);
-  stroke-width: 0.85;
-  transition: opacity 0.25s ease;
-}
-
-.cp-ww__arc-base.is-regional {
-  stroke: rgba(217, 166, 68, 0.32);
-  stroke-dasharray: 3 4;
-}
-
-.cp-ww__arc-base.is-landlocked {
-  stroke: rgba(186, 230, 253, 0.42);
-  stroke-dasharray: 3.5 3.5;
-}
-
-.cp-ww__arc-base.is-dimmed {
-  opacity: 0.08;
-}
-
-.cp-ww__arc-pulse {
-  fill: none;
-  stroke: rgba(248, 250, 252, 0.65);
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  stroke-dasharray: 16 170;
-  animation: cpWwPulse 4.2s linear infinite;
-  transition: opacity 0.25s ease;
-}
-
-.cp-ww__arc-pulse.is-regional {
-  stroke: rgba(243, 206, 118, 0.72);
-  animation-duration: 5s;
-}
-
-.cp-ww__arc-pulse.is-dimmed {
-  opacity: 0.06;
-}
-
-@keyframes cpWwPulse {
-  from { stroke-dashoffset: 186; }
-  to { stroke-dashoffset: 0; }
-}
-
-/* Subtle Mumbai beacon ring */
-.cp-ww__pin-ring {
-  fill: none;
-  stroke: rgba(134, 239, 172, 0.68);
-  stroke-width: 1.0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: cpWwPing 2.8s ease-out infinite;
-}
-
-@keyframes cpWwPing {
-  0% { transform: scale(1); opacity: 0.65; }
-  100% { transform: scale(2.8); opacity: 0; }
-}
-
-/* Clean minimal hairline callouts */
-.cp-ww__leader {
-  fill: none;
-  stroke: rgba(203, 222, 244, 0.46);
-  stroke-width: 0.75;
-  transition: stroke 0.2s ease;
-}
-
-.cp-ww__leader.is-active {
-  stroke: rgba(255, 255, 255, 0.85);
-  stroke-width: 0.95;
-}
-
-.cp-ww__tag {
-  cursor: pointer;
-}
-
-.cp-ww__tag-bg {
-  fill: rgba(7, 22, 40, 0.84);
-  stroke: rgba(186, 214, 247, 0.26);
-  stroke-width: 0.75;
-}
-
-.cp-ww__tag.is-active .cp-ww__tag-bg {
-  fill: rgba(10, 30, 54, 0.96);
-  stroke: rgba(134, 239, 172, 0.72);
-  stroke-width: 0.95;
-}
-
-.cp-ww__tag-text {
-  fill: #f1f5f9;
-  font-size: 9.8px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+.cp-ww__label {
+  fill: #0f172a;
+  font-size: 11px;
+  font-weight: 700;
   font-family: var(--cp-font-body, 'Segoe UI', Arial, sans-serif);
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
-/* Quiet unboxed legend & drag hint floating gently at bottom */
+.cp-ww__label.is-primary {
+  fill: #012b55;
+  font-size: 11.5px;
+}
+
 .cp-ww__legend {
-  position: absolute;
-  right: clamp(20px, 2.6vw, 36px);
-  bottom: 22px;
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  font-size: 0.7rem;
-  color: rgba(219, 232, 246, 0.76);
-  pointer-events: none;
-  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 22px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #eef2f6;
+  font-size: 12.5px;
+  color: #475569;
 }
 
 .cp-ww__legend span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   white-space: nowrap;
 }
 
-.cp-ww__legend-plane {
-  color: rgba(241, 245, 249, 0.85);
-}
-
-.cp-ww__dot {
-  width: 7px;
-  height: 7px;
+.cp-ww__swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: #16a34a;
   flex-shrink: 0;
 }
 
-.cp-ww__dot.is-amber {
-  background: #d9a644;
+.cp-ww__swatch.is-hq {
+  background: #16a34a;
 }
 
-.cp-ww__drag-hint {
-  position: absolute;
-  left: clamp(20px, 2.6vw, 36px);
-  bottom: 22px;
-  font-size: 0.7rem;
-  letter-spacing: 0.04em;
-  color: rgba(219, 232, 246, 0.62);
-  pointer-events: none;
-  z-index: 6;
+.cp-ww__swatch.is-market {
+  background: #1d4e89;
 }
 
-/* Responsive */
-@media (max-width: 1023px) {
-  .cp-ww__rail {
-    margin: 0 auto 8px;
-    display: flex;
-    width: fit-content;
-  }
-  .cp-ww__stage {
-    min-height: 0;
-  }
-  .cp-ww__legend {
-    position: static;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px 14px;
-    padding: 8px 16px 0;
-    font-size: 0.69rem;
-  }
-  .cp-ww__drag-hint {
-    display: none;
-  }
-}
-
-@media (max-width: 639px) {
-  .cp-ww__canvas {
-    aspect-ratio: 4 / 3;
-    min-height: 260px;
-    perspective: none;
-  }
-  .cp-ww__canvas.is-globe .cp-ww__svg {
-    width: 155%;
-    max-width: none;
-    height: 100%;
-    flex-shrink: 0;
-  }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .cp-ww__map-tilt,
-  .cp-ww__extrude,
-  .cp-ww__terrace-walls,
-  .cp-ww__rail-btn {
-    transition: none;
-  }
-  .cp-ww__extrude.is-entered,
-  .cp-ww__arc-pulse,
-  .cp-ww__pin-ring {
-    animation: none;
-  }
-  .cp-ww__arc-pulse {
-    stroke-dasharray: none;
-    opacity: 0.35;
-  }
-  .cp-ww__extrude.is-pending,
-  .cp-ww__terrace-walls.is-pending {
-    opacity: 1;
-    transform: none;
-  }
+.cp-ww__swatch.is-region {
+  background: #b58524;
 }

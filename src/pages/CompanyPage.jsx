@@ -4,6 +4,7 @@ import MediaImage from '../components/MediaImage';
 import CtaBand from '../components/CtaBand';
 import HeroMedia from '../components/HeroMedia';
 import Leadership from '../components/Leadership';
+import WorldwideMap from '../components/WorldwideMap';
 import { SITE_CONFIG } from '../data/siteConfig';
 
 export default function CompanyPage() {
@@ -79,6 +80,7 @@ export default function CompanyPage() {
             <h2 id="presence-h">Where we work.</h2>
             <p className="cp-lede">Designed and built in Mumbai, with lines installed and serviced across India and abroad.</p>
           </div>
+          <WorldwideMap />
           <div className="cp-grid cp-grid--3">
             <article className="cp-card">
               <div className="cp-card__body">

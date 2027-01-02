@@ -336,7 +336,7 @@ function buildInitialState(config, onPageSteps = []) {
         sec.fields.forEach((f) => { if (fields[f.key] === undefined) fields[f.key] = ''; });
       } else if (sec.kind === 'internal') {
         sec.fields.forEach((f) => {
-          fields[f.key] = f.key === 'internalSignName' ? sec.defaultSignName || 'Das Vellu' : '';
+          fields[f.key] = f.key === 'internalSignName' ? sec.defaultSignName || '' : '';
         });
       }
     });
@@ -1282,9 +1282,9 @@ export default function ProductQuestionnaire({ prod, cat }) {
               <Phone size={14} aria-hidden="true" />
               {DEFAULT_CONTACT.phone}
             </a>
-            <a href={`mailto:${DEFAULT_CONTACT.emails[1]}`}>
+            <a href={`mailto:${DEFAULT_CONTACT.emails[0]}`}>
               <Mail size={14} aria-hidden="true" />
-              {DEFAULT_CONTACT.emails[1]}
+              {DEFAULT_CONTACT.emails[0]}
             </a>
           </div>
 
@@ -1834,7 +1834,7 @@ export default function ProductQuestionnaire({ prod, cat }) {
               {printMode === 'blank' ? ' · Blank Enquiry Form' : ''}
             </div>
             <div className="cp-qp-doc-contact">
-              <strong>Attention:</strong> {DEFAULT_CONTACT.person} ({DEFAULT_CONTACT.phone})<br />
+              <strong>Attention:</strong> {DEFAULT_CONTACT.person}<br />
               <strong>Date:</strong> {printMode === 'blank' ? '_____ / _____ / 20____' : (state.fields.dateOfEnquiry || new Date().toISOString().slice(0, 10))}
             </div>
           </div>
